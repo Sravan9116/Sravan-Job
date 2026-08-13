@@ -4,557 +4,449 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vundela Sravan - Resume</title>
+    <title>Vundela Sravan — Developer</title>
+    <meta name="description"
+        content="Portfolio of Vundela Sravan Sri Siva Kumar Reddy — full-stack developer and BTech CSE student.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="Style.css">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <script src="https://kit.fontawesome.com/a2e0e6ad3c.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <div class="loader-wrapper">
-        <img src="Photo id.jpeg" alt="Loading..." class="loader-img">
-        <p class="loader-text">Welcome to My Profile</p>
+
+    <!-- ================= LOADER ================= -->
+    <div class="loader" id="loader">
+        <div class="loader-mark">VS</div>
+        <div class="loader-bar"><span id="loaderFill"></span></div>
+        <div class="loader-pct" id="loaderPct">0%</div>
     </div>
-    <div id="content" style="display: none;">
-        <header>
-            <div class="header-left">
-                <h1 class="fade-in">Vundela Sravan Sri Siva Kumar Reddy</h1>
-                <p class="fade-in">BTech 2nd Year | Web Developer</p>
-            </div>
-            <nav>
-                <a href="#about">About</a>
-                <a href="#Education">Education</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a><br><br><br>
-                <a href="#hackthon">Hackathon</a>
-                <a href="#achievements">Achievements</a>
-            </nav>
-            <div class="header-right">
-                <img src="Photo id.jpeg" alt="Your Profile" class="profile-img">
-            </div>
-        </header>
 
-        <section id="about" class="fade-in">
-            <h2>About Me</h2>
-            <hr>
-            <p>I am a passionate web designer and developer currently studying BTech at Amrita University.</p>
-        </section>
+    <!-- ================= CUSTOM CURSOR (desktop only) ================= -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"><span id="cursorLabel"></span></div>
+    <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
-        <section id="Education" class="fade-in">
-            <h2>Education</h2>
-            <hr>
-            <div class="container text-center">
-                <div class="row">
-                    <div class="col">
-                        <h5 class="edu-title">Bachelor Of Technology (Computer Science and Engineering)</h5>
-                        <p>College: Amrita Vishwa Vidyapeetham<br>City: Nagercoil, India<br>Year: 2024 -
-                            Current<br>CGPA:
-                            8.36
-                        </p>
-                    </div>
-                    <div class="col">
-                        <h5 class="edu-title">Intermediate</h5>
-                        <p>College: Sri Chaitanya Junior College<br>City: Guntur, India<br>Year: 2022 -
-                            2024<br>Percentage: 77.0%
-                        </p>
-                    </div>
-                    <div class="col">
-                        <h5 class="edu-title">Matriculation (SSC)</h5>
-                        <p>School: Bashyam Public School<br>City: Guntur, India<br>Year: 2020 - 2021<br>CGPA: 10</p>
-                    </div>
+    <!-- ================= AMBIENT BACKGROUND ================= -->
+    <div class="bg-system" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="bg-noise"></div>
+        <div class="bg-glow bg-glow--a"></div>
+        <div class="bg-glow bg-glow--b"></div>
+        <div class="bg-glow bg-glow--c"></div>
+    </div>
+
+    <div class="embers" aria-hidden="true"></div>
+
+    <!-- ================= CENTER SIGNAL RAIL ================= -->
+    <nav class="rail" id="rail" aria-label="Section progress">
+        <div class="rail-track"><span class="rail-fill" id="railFill"></span></div>
+        <ul class="rail-nodes" id="railNodes">
+            <li data-target="hero"><button aria-label="Hero"></button></li>
+            <li data-target="about"><button aria-label="About"></button></li>
+            <li data-target="skills"><button aria-label="Skills"></button></li>
+            <li data-target="projects"><button aria-label="Projects"></button></li>
+            <li data-target="hackathon"><button aria-label="Hackathons"></button></li>
+            <li data-target="journey"><button aria-label="Journey"></button></li>
+            <li data-target="achievements"><button aria-label="Achievements"></button></li>
+            <li data-target="collaboration"><button aria-label="Collaboration"></button></li>
+            <li data-target="certifications"><button aria-label="Certifications"></button></li>
+            <li data-target="github"><button aria-label="GitHub"></button></li>
+            <li data-target="contact"><button aria-label="Contact"></button></li>
+        </ul>
+    </nav>
+
+    <!-- ================= FLOATING NAV ================= -->
+    <header class="topnav" id="topnav">
+        <a href="#hero" class="topnav-mark">V.SRAVAN</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+        <ul class="topnav-links" id="topnavLinks">
+            <li><a href="#about" data-label="About">About</a></li>
+            <li><a href="#skills" data-label="Skills">Skills</a></li>
+            <li><a href="#projects" data-label="Projects">Projects</a></li>
+            <li><a href="#hackathon" data-label="Hackathons">Hackathons</a></li>
+            <li><a href="#journey" data-label="Journey">Journey</a></li>
+            <li><a href="#achievements" data-label="Achievements">Achievements</a></li>
+            <li><a href="#github" data-label="GitHub">GitHub</a></li>
+            <li><a href="#contact" data-label="Contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <main id="scrollContainer">
+
+        <!-- ================= HERO ================= -->
+        <section id="hero" class="section hero" data-atmo="violet">
+            <div class="hero-text">
+                <div class="hero-meta mono">
+                    <span>BTECH · CSE · 2ND YEAR</span>
+                    <span>AMRITA VISHWA VIDYAPEETHAM</span>
+                    <span>NAGERCOIL, INDIA</span>
                 </div>
-            </div>
-        </section>
 
-        <section id="skills" class="fade-in">
-            <h2>Skills</h2>
-            <hr>
-
-            <!-- Programming Skills -->
-            <div class="skill-category">
-                <h3>Programming</h3>
-                <div class="skills-container">
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-python-plain colored"></i>
-                            <h4>Python</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level python-level"></div>
-                        </div>
-                        <span>85%</span>
+                <div class="hero-core">
+                    <p class="hero-eyebrow mono">// PORTFOLIO — 2026</p>
+                    <h1 class="hero-title">
+                        <span class="line">Hi, I'm</span>
+                        <span class="line hero-name">Vundela Sravan Sri<br>Siva Kumar Reddy</span>
+                    </h1>
+                    <div class="hero-roles mono" id="heroRoles">
+                        <span class="role-word active">Full-Stack Developer</span>
+                        <span class="role-word">Problem Solver</span>
+                        <span class="role-word">Team Leader</span>
+                        <span class="role-word">Builder</span>
                     </div>
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-java-plain colored"></i>
-                            <h4>Java</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level java-level"></div>
-                        </div>
-                        <span>80%</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Web Development -->
-            <div class="skill-category">
-                <h3>Web Development</h3>
-                <div class="skills-container">
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-html5-plain colored"></i>
-                            <h4>HTML</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level html-level"></div>
-                        </div>
-                        <span>95%</span>
-                    </div>
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-css3-plain colored"></i>
-                            <h4>CSS</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level css-level"></div>
-                        </div>
-                        <span>90%</span>
-                    </div>
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-javascript-plain colored"></i>
-                            <h4>JavaScript</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level javascript-level"></div>
-                        </div>
-                        <span>75%</span>
-                    </div>
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-react-original colored"></i>
-                            <h4>React.js</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level reactjs-level"></div>
-                        </div>
-                        <span>70%</span>
-                    </div>
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-nodejs-plain colored"></i>
-                            <h4>Node.js</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level nodejs-level"></div>
-                        </div>
-                        <span>70%</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Database -->
-            <div class="skill-category">
-                <h3>Database</h3>
-                <div class="skills-container">
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-postgresql-plain colored"></i>
-                            <h4>PostgreSQL</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level postgresql-level"></div>
-                        </div>
-                        <span>65%</span>
-                    </div>
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="devicon-mysql-plain colored"></i>
-                            <h4>MySQL</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level mysql-level"></div>
-                        </div>
-                        <span>75%</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Foundations -->
-            <div class="skill-category">
-                <h3>Foundations</h3>
-                <div class="skills-container">
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="fas fa-brain"></i>
-                            <h4>Problem Solving</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level problem-solving-level"></div>
-                        </div>
-                        <span>80%</span>
-                    </div>
-                    <div class="skill-box">
-                        <div class="skill-header">
-                            <i class="fas fa-database"></i>
-                            <h4>DSA</h4>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level dsa-level"></div>
-                        </div>
-                        <span>70%</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="fade-in">
-            <h2>Projects</h2>
-            <hr>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Project Number</th>
-                        <th>Project Name</th>
-                        <th>Project Link</th>
-                        <th>Project Description</th>
-                    </tr>
-                </thead>
-                <tbody id="projects-table-body"></tbody>
-                <!-- Project rows will be dynamically added here -->
-                </tbody>
-            </table>
-        </section>
-
-
-
-        <section id="hackthon" class="fade-in">
-            <h2>Hackathon Participation</h2>
-            <hr>
-            <p>I have actively participated in various hackathons, showcasing my skills in web development and
-                problem-solving.
-                These experiences have helped me grow as a developer and collaborate effectively with teams.</p>
-
-            <div class="hackathon-entries">
-                <div class="hackathon-entry">
-                    <h4>Hackathon 1</h4>
-                    <img src="Hack1.jpg" alt="Hackathon 1" class="hackathon-image">
-                    <img src="hackathon1_certificate.jpg" alt="Hackathon 1 Certificate" class="hackathon-image">
-                    <p>SIH 2024 – Smart India Hackathon<br>
-                        Hackathon: Smart India Hackathon 2024<br>
-                        PROBLEM STATEMENT ID- SIH1589<br>
-                        Problem Statement Title: Digital Platform for Agriculture Supply Chain / Market Digitization<br>
-                        Team id:TH1589<br>
-                        Team Name: Elite Hexagon<br>
-                        Category: Software<br>
-                        Role: Team Leader & Full-stack Developer / Problem-Solver<br>
-                        <b>Our Team is Selected from the Inter-campus</b>
+                    <p class="hero-sub">
+                        I design and ship working web systems — routing tools, campus platforms,
+                        and hackathon products built end to end.
                     </p>
-                </div>
-
-                <div class="hackathon-entry">
-                    <h4>Hackathon 2</h4>
-                    <img src="Hack2-1.jpg" alt="Hackathon 2" class="hackathon-image">
-                    <img src="hackathon1_certificate.jpg" alt="Hackathon 2 Certificate" class="hackathon-image">
-                    <p>SIH 2025 – Smart India Hackathon<br>
-                        Hackathon: Smart India Hackathon 2024<br>
-                        Problem Statement ID: 25085<br>
-                        Problem Statement Title: AI Driven IoT Enabled Precise Water Leakage Detection System for Public
-                        Pipelines<br>
-                        Team id:TH25 <br>
-                        Team Name: Recurverse<br>
-                        Category: Hardware<br>
-                        Role: Making an Map integration (Software - app development)<br>
-                        <b>Our Team is Selected from the Inter-campus</b>
-                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary magnetic">View Work</a>
+                        <a href="#contact" class="btn btn-ghost magnetic">Get in touch</a>
+                    </div>
                 </div>
             </div>
-            <br>
-            <br>
+
+            <div class="hero-portrait" id="heroPortrait">
+                <div class="portrait-frame">
+                    <img src="Photo id.jpeg" alt="Vundela Sravan" id="profilePortrait">
+                    <span class="scan-line"></span>
+                </div>
+                <span class="portrait-tag mono">/ V.SRAVAN</span>
+            </div>
+
+            <div class="scroll-cue mono">
+                <span>SCROLL TO EXPLORE</span>
+                <div class="scroll-cue-line"><i></i></div>
+            </div>
         </section>
-        <section id="achievements" class="fade-in">
-            <h2>Achievements</h2>
-            <hr>
 
-            <div class="achievement-entries">
+        <!-- ================= ABOUT ================= -->
+        <section id="about" class="section about" data-atmo="violet" data-enter="right">
+            <div class="section-meta mono">01 / ABOUT</div>
+            <div class="about-grid">
+                <div class="about-copy">
+                    <p class="about-line" data-speed="slow">I build</p>
+                    <p class="about-line" data-speed="fast">practical,</p>
+                    <p class="about-line" data-speed="slow">reliable</p>
+                    <p class="about-line about-line--accent" data-speed="fast">web systems.</p>
+                </div>
+                <div class="about-body">
+                    <p>
+                        I'm a second-year Computer Science student at Amrita Vishwa Vidyapeetham, Nagercoil,
+                        currently holding an 8.36 CGPA. Outside coursework I lead hackathon teams, ship
+                        full-stack platforms for real campus and community use cases, and compete
+                        competitively in badminton.
+                    </p>
+                    <p>
+                        My work spans routing and GPS-accuracy tooling, IoT-adjacent hardware
+                        projects, and academic platforms — usually as the person doing both the
+                        engineering and the coordinating.
+                    </p>
+                    <div class="about-coords mono">
+                        <span>LAT 8.1778° N</span>
+                        <span>LON 77.4278° E</span>
+                        <span>STATUS: BUILDING</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                <!-- Achievement 1 -->
-                <div class="achievement-entry">
+        <!-- ================= SKILLS ================= -->
+        <section id="skills" class="section skills" data-atmo="cyan" data-enter="left">
+            <div class="section-meta mono">02 / STACK</div>
+            <h2 class="section-title">What I work with</h2>
+
+            <div class="constellation" id="constellation">
+                <!-- populated by script.js from SKILLS_DATA -->
+            </div>
+            <p class="constellation-hint mono">hover a node</p>
+        </section>
+
+        <!-- ================= PROJECTS ================= -->
+        <section id="projects" class="section projects" data-atmo="ember">
+            <div class="section-meta mono">03 / PROJECTS</div>
+            <h2 class="section-title">Selected work</h2>
+
+            <div class="project-list" id="projectList">
+                <!-- populated by script.js from PROJECTS_DATA -->
+            </div>
+        </section>
+
+        <!-- ================= HACKATHONS ================= -->
+        <section id="hackathon" class="section hackathon" data-atmo="ember" data-enter="right">
+            <div class="section-meta mono">04 / HACKATHONS</div>
+            <h2 class="section-title">Where I've competed</h2>
+
+            <div class="hackathon-list">
+                <article class="hackathon-card" data-side="right">
+                    <div class="hackathon-media">
+                        <img src="Hack1.jpg" alt="Hackathon 1" class="hack-img">
+                        <img src="hackathon1_certificate.jpg" alt="Hackathon 1 Certificate"
+                            class="hack-img hack-img--cert">
+                    </div>
+                    <div class="hackathon-info">
+                        <span class="mono hackathon-tag">SIH 2024 · Software</span>
+                        <h3>Elite Hexagon</h3>
+                        <p>
+                            Problem Statement SIH1589 — Digital Platform for Agriculture Supply Chain / Market
+                            Digitization. Team ID TH1589. Role: Team Leader &amp; Full-stack Developer / Problem-Solver.
+                        </p>
+                        <p class="mono hackathon-status">✓ Selected from the inter-campus round</p>
+                    </div>
+                </article>
+
+                <article class="hackathon-card" data-side="left">
+                    <div class="hackathon-media">
+                        <img src="Hack2-1.jpg" alt="Hackathon 2" class="hack-img">
+                        <img src="hackathon1_certificate.jpg" alt="Hackathon 2 Certificate"
+                            class="hack-img hack-img--cert">
+                    </div>
+                    <div class="hackathon-info">
+                        <span class="mono hackathon-tag">SIH 2025 · Hardware</span>
+                        <h3>Recurverse</h3>
+                        <p>
+                            Problem Statement 25085 — AI Driven IoT Enabled Precise Water Leakage Detection System
+                            for Public Pipelines. Team ID TH25. Role: Map integration (software / app development).
+                        </p>
+                        <p class="mono hackathon-status">✓ Selected from the inter-campus round</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= JOURNEY ================= -->
+        <section id="journey" class="section journey" data-atmo="violet" data-enter="left">
+            <div class="section-meta mono">05 / JOURNEY</div>
+            <h2 class="section-title">How I got here</h2>
+
+            <div class="timeline" id="timeline">
+                <div class="timeline-spine"><span id="timelineFill"></span></div>
+                <!-- populated by script.js from JOURNEY_DATA -->
+            </div>
+        </section>
+
+        <!-- ================= ACHIEVEMENTS ================= -->
+        <section id="achievements" class="section achievements" data-atmo="ember" data-enter="right">
+            <div class="section-meta mono">06 / ACHIEVEMENTS</div>
+            <h2 class="section-title">By the numbers</h2>
+
+            <div class="stat-grid" id="statGrid">
+                <div class="stat">
+                    <span class="stat-num" data-count="2">0</span>
+                    <span class="stat-label">Hackathons</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" data-count="5">0</span>
+                    <span class="stat-label">Shipped Projects</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" data-count="6">0</span>
+                    <span class="stat-label">Recognitions</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" data-count="11">0</span>
+                    <span class="stat-label">Technologies</span>
+                </div>
+            </div>
+
+            <div class="achievement-grid" id="achievementGrid">
+                <article class="achievement-card">
+                    <div class="achievement-media">
+                        <img src="badminton_match.jpg" alt="Badminton Tournament">
+                        <img src="badminton_certificate.jpg" alt="Badminton Tournament Certificate">
+                    </div>
                     <h4>🏆 Campus Badminton Tournament</h4>
-                    <img src="badminton_match.jpg" alt="Badminton Tournament" class="achievement-image">
-                    <img src="badminton_certificate.jpg" alt="Badminton Tournament Certificate"
-                        class="achievement-image">
-                    <p>
-                        Secured <strong>1st place</strong> in the campus-level badminton tournament (Seniors vs Juniors)
-                        held at <strong>Amrita Vishwa Vidyapeetham, Nagercoil Campus</strong> on
-                        <strong>22-03-2025</strong>.
-                    </p>
-                </div>
+                    <p>1st place, Seniors vs Juniors — Amrita Vishwa Vidyapeetham, Nagercoil, 22-03-2025.</p>
+                </article>
 
-                <!-- Achievement 2 -->
-                <div class="achievement-entry">
+                <article class="achievement-card">
+                    <div class="achievement-media">
+                        <img src="ic.jpg" alt="Intercampus Badminton">
+                        <img src="intercampus_certificate.jpg" alt="Intercampus Certificate">
+                    </div>
                     <h4>🏸 Inter-Campus Badminton Tournament</h4>
-                    <img src="ic.jpg" alt="Intercampus Badminton" class="achievement-image">
-                    <img src="intercampus_certificate.jpg" alt="Intercampus Certificate" class="achievement-image">
-                    <p>
-                        Selected to represent <strong>Nagercoil Campus</strong> at the <strong>Inter-Campus Badminton
-                            Tournament</strong>
-                        held at <strong>Amrita Vishwa Vidyapeetham, Chennai Campus</strong> on
-                        <strong>10-08-2025</strong>.
-                        Although I didn’t win, the experience enhanced my competitive spirit and teamwork.
-                    </p>
-                </div>
+                    <p>Represented Nagercoil Campus at Amrita Chennai Campus, 10-08-2025.</p>
+                </article>
 
-                <!-- Achievement 3 -->
-                <div class="achievement-entry">
+                <article class="achievement-card">
+                    <div class="achievement-media">
+                        <img src="idol.jpg" alt="Ganesh Idol Making Event">
+                        <img src="ganesh_idol_certificate.jpg" alt="Ganesh Idol Certificate">
+                    </div>
                     <h4>🎨 Eco-Friendly Ganesh Idol Making</h4>
-                    <img src="idol.jpg" alt="Ganesh Idol Making Event" class="achievement-image">
-                    <img src="ganesh_idol_certificate.jpg" alt="Ganesh Idol Certificate" class="achievement-image">
-                    <p>
-                        Participated in the <strong>Eco-Friendly Ganesh Idol Making</strong> event conducted by the
-                        <strong>IKS Club</strong> on <strong>26-08-2025</strong>. Gained hands-on experience in
-                        sustainable
-                        creativity and cultural promotion.
-                    </p>
-                </div>
+                    <p>IKS Club event, 26-08-2025 — sustainable creativity and cultural promotion.</p>
+                </article>
 
-                <!-- Achievement 4 -->
-                <div class="achievement-entry">
-                    <h4>🤝 Volunteering – Amma’s Program</h4>
-                    <img src="ammaprogram.jpg" alt="Volunteering for Amma’s Program" class="achievement-image">
-                    <img src="volunter.jpg" alt="Volunteering Certificate" class="achievement-image">
-                    <p>
-                        Volunteered for <strong>Chancellor Amma Mata Amritanandamayi Devi’s</strong> event in the
-                        <strong>Crowd Management Team</strong>. The experience helped me develop
-                        leadership, responsibility, and service values. Certificate received for contribution.
-                    </p>
-                </div>
-                <div class="achievement-entry">
+                <article class="achievement-card">
+                    <div class="achievement-media">
+                        <img src="ammaprogram.jpg" alt="Volunteering for Amma's Program">
+                        <img src="volunter.jpg" alt="Volunteering Certificate">
+                    </div>
+                    <h4>🤝 Volunteering — Amma's Program</h4>
+                    <p>Crowd Management Team for Chancellor Amma Mata Amritanandamayi Devi's event.</p>
+                </article>
+
+                <article class="achievement-card">
+                    <div class="achievement-media">
+                        <img src="andhratour.jpg" alt="Adudham Andhra Badminton Tournament">
+                        <img src="andhracerf.jpg" alt="Adudham Andhra Badminton Tournament Certificate">
+                    </div>
                     <h4>🏆 Adudham Andhra Badminton Tournament</h4>
-                    <img src="andhratour.jpg" alt="Adudham Andhra Badminton Tournament" class="achievement-image">
-                    <img src="andhracerf.jpg" alt="Adudham Andhra Badminton Tournament Certificate"
-                        class="achievement-image">
-                    <p>
-                        Achieved <strong>Runner-up</strong> position in the district-level badminton tournament
-                        <strong>"Adudham Andhra"</strong>, organized by CM Jagan Mohan Reddy in 2023. Represented
-                        <strong>Guntur district</strong> and showcased competitive badminton skills.
-                    </p>
-                </div>
-                <div class="achievement-entry">
-                    <h4>Short Story Writing </h4>
-                    <img src="stry1.jpg" alt="Story Writing" class="achievement-image">
-                    <img src="stry.jpg" alt="Story Writing Certificate" class="achievement-image">
-                    <p>
-                        Won <strong>1st prize</strong> in the short story writing competition conducted by the
-                        <strong>Linguistics Club</strong> at <strong>Amrita Vishwa Vidyapeetham, Nagercoil</strong> on
-                        <strong>09th April 2025</strong>.
-                    </p>
-                </div>
+                    <p>Runner-up, district-level, organized by CM Jagan Mohan Reddy, 2023 — Guntur district.</p>
+                </article>
 
+                <article class="achievement-card">
+                    <div class="achievement-media">
+                        <img src="stry1.jpg" alt="Story Writing">
+                        <img src="stry.jpg" alt="Story Writing Certificate">
+                    </div>
+                    <h4>✍️ Short Story Writing</h4>
+                    <p>1st prize, Linguistics Club — Amrita Vishwa Vidyapeetham, Nagercoil, 09-04-2025.</p>
+                </article>
             </div>
         </section>
 
-        <section id="collaborative-project" class="fade-in">
-            <h2>Collaborative Project</h2>
-            <hr>
-            <div class="project-card">
+        <!-- ================= COLLABORATIVE PROJECT ================= -->
+        <section id="collaboration" class="section collaboration" data-atmo="violet" data-enter="left">
+            <div class="section-meta mono">07 / COLLABORATION</div>
+            <h2 class="section-title">Industrial partnership</h2>
+
+            <div class="collab-card">
                 <p>
-                    🚀 Our team <strong>(T28)</strong> has been <span class="highlight">selected</span> for the
-                    <strong>Industrial Collaborative Opportunity Project</strong>, in partnership with:
+                    🚀 Our team <strong>(T28)</strong> has been <span class="accent-text">selected</span> for the
+                    Industrial Collaborative Opportunity Project, in partnership with:
                 </p>
                 <ul class="partner-list">
                     <li>
                         <img src="Hut.jpg" alt="SMART Center Logo" class="partner-logo">
-                        🌍 <strong>Sustainable Mobility Automotive Research Technology (SMART) Center</strong>,
-                        Amritapuri
+                        <span>Sustainable Mobility Automotive Research Technology (SMART) Center, Amritapuri</span>
                     </li>
                     <li>
                         <img src="Us.png" alt="UTC Logo" class="partner-logo">
-                        <strong>The University of Tennessee at Chattanooga (UTC), US</strong>
+                        <span>The University of Tennessee at Chattanooga (UTC), US</span>
                     </li>
                 </ul>
                 <p>
-                    This collaboration offers us an incredible opportunity to contribute to
-                    <em>cutting-edge innovations</em> in mobility, sustainability, and technology — while
-                    gaining invaluable global exposure and hands-on experience.
+                    This collaboration offers an opportunity to contribute to cutting-edge innovations in
+                    mobility, sustainability, and technology — with hands-on global exposure.
                 </p>
-                <p class="tagline">✨ Together, we aim to create impactful solutions for a smarter future.</p>
+                <p class="mono collab-tagline">// TOGETHER, BUILDING SOLUTIONS FOR A SMARTER FUTURE</p>
             </div>
         </section>
-        <section id="contact" class="fade-in contact-section">
-            <h2>Contact Me</h2>
-            <hr>
 
-            <div class="contact-container">
-                <!-- Contact Info -->
-                <div class="contact-info">
-                    <p>
-                        <img src="https://img.icons8.com/ios-filled/50/ffffff/phone.png" class="contact-icon"
-                            alt="Phone">
-                        <span>+91 7901013355</span>
-                    </p>
-                    <p>
-                        <img src="https://img.icons8.com/ios-filled/50/ffffff/new-post.png" class="contact-icon"
-                            alt="Email">
-                        <a href="mailto:Sonofgopall@gmail.com">Sonofgopall@gmail.com</a>
-                    </p>
-                    <p>
-                        <img src="https://img.icons8.com/ios-filled/50/0a66c2/linkedin.png" class="contact-icon"
-                            alt="LinkedIn">
-                        <a href="https://www.linkedin.com/in/vssskr" target="_blank" rel="noopener">View Profile</a>
-                    </p>
-                    <p>
-                        <img src="https://img.icons8.com/ios-filled/50/e4405f/instagram-new.png" class="contact-icon"
-                            alt="Instagram">
-                        <a href="https://www.instagram.com/mr._.chinnu_56/profilecard" target="_blank"
-                            rel="noopener">Visit
-                            Instagram</a>
-                    </p>
+        <!-- ================= CERTIFICATIONS ================= -->
+        <section id="certifications" class="section certifications" data-atmo="cyan" data-enter="left">
+            <div class="section-meta mono">08 / CERTIFICATIONS</div>
+            <h2 class="section-title">Certifications</h2>
+            <div class="empty-state">
+                <p class="mono">// none published yet</p>
+                <p>This section will list certifications as they're completed.</p>
+            </div>
+        </section>
+
+        <!-- ================= GITHUB ================= -->
+        <section id="github" class="section github" data-atmo="cyan" data-enter="right">
+            <div class="section-meta mono">09 / GITHUB</div>
+            <h2 class="section-title">Live from GitHub</h2>
+            <p class="github-handle mono">@<span id="githubHandle">sravan9116</span></p>
+
+            <div class="github-grid" id="githubGrid">
+                <p class="github-status mono">Loading repositories…</p>
+            </div>
+            <a href="https://github.com/sravan9116" target="_blank" rel="noopener"
+                class="btn btn-ghost magnetic github-link">View full profile →</a>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section contact" data-atmo="violet" data-enter="left">
+            <div class="section-meta mono">10 / CONTACT</div>
+
+            <div class="contact-hero">
+                <h2 class="contact-title">Let's build<br>something.</h2>
+                <div class="contact-portrait">
+                    <div class="portrait-frame portrait-frame--sm">
+                        <img src="Photo id.jpeg" alt="Vundela Sravan">
+                        <span class="scan-line"></span>
+                    </div>
+                    <span class="portrait-tag mono">/ V.SRAVAN</span>
+                </div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-links">
+                    <a href="mailto:Sonofgopall@gmail.com" class="contact-row magnetic">
+                        <span class="contact-row-label mono">EMAIL</span>
+                        <span class="contact-row-value">Sonofgopall@gmail.com</span>
+                        <span class="contact-row-arrow">↗</span>
+                    </a>
+                    <a href="tel:+917901013355" class="contact-row magnetic">
+                        <span class="contact-row-label mono">PHONE</span>
+                        <span class="contact-row-value">+91 7901013355</span>
+                        <span class="contact-row-arrow">↗</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/vssskr" target="_blank" rel="noopener"
+                        class="contact-row magnetic">
+                        <span class="contact-row-label mono">LINKEDIN</span>
+                        <span class="contact-row-value">/in/vssskr</span>
+                        <span class="contact-row-arrow">↗</span>
+                    </a>
+                    <a href="https://www.instagram.com/mr._.chinnu_56/profilecard" target="_blank" rel="noopener"
+                        class="contact-row magnetic">
+                        <span class="contact-row-label mono">INSTAGRAM</span>
+                        <span class="contact-row-value">@mr._.chinnu_56</span>
+                        <span class="contact-row-arrow">↗</span>
+                    </a>
                 </div>
 
-                <!-- Contact Form -->
                 <form id="contactForm" class="contact-form">
-                    <div class="form-group">
+                    <div class="field">
                         <input type="text" id="name" required>
-                        <label for="name">Your Name:</label>
+                        <label for="name">Your name</label>
                     </div>
-                    <div class="form-group">
+                    <div class="field">
                         <input type="email" id="email" required>
-                        <label for="email">Your Email:</label>
+                        <label for="email">Your email</label>
                     </div>
-                    <div class="form-group">
-                        <textarea rows="4" id="message" required></textarea>
-                        <label for="message">Your Message:</label>
+                    <div class="field">
+                        <textarea id="message" rows="4" required></textarea>
+                        <label for="message">Message</label>
                     </div>
-                    <button type="submit" class="btn-submit">Send Message ✉️</button>
+                    <button type="submit" class="btn btn-primary magnetic">Send message</button>
+                    <p id="formMsg" class="mono"></p>
                 </form>
-
-                <!-- Message placeholder -->
-                <div id="form-message"></div>
-
             </div>
         </section>
 
+        <div class="ticker">
+            <div class="ticker-track">
+                <span>FULL-STACK DEVELOPER</span><span class="dot">✦</span>
+                <span>PROBLEM SOLVER</span><span class="dot">✦</span>
+                <span>TEAM LEADER</span><span class="dot">✦</span>
+                <span>BUILDER</span><span class="dot">✦</span>
+                <span>FULL-STACK DEVELOPER</span><span class="dot">✦</span>
+                <span>PROBLEM SOLVER</span><span class="dot">✦</span>
+                <span>TEAM LEADER</span><span class="dot">✦</span>
+                <span>BUILDER</span><span class="dot">✦</span>
+            </div>
+        </div>
 
-
-        <footer>
-            <p>&copy; 2025 Vundela Sravan Sri Siva Kumar Reddy | Profile Page | Skills & Activities</p>
+        <!-- ================= FOOTER ================= -->
+        <footer class="footer">
+            <span class="mono">© 2026 VUNDELA SRAVAN SRI SIVA KUMAR REDDY</span>
+            <a href="#hero" class="footer-top magnetic">Back to top ↑</a>
         </footer>
-    </div>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const elements = document.querySelectorAll(".fade-in");
-            elements.forEach(el => {
-                el.style.opacity = 0;
-                el.style.transform = "translateY(20px)";
-                el.style.transition = "opacity 1s ease-out, transform 1s ease-out";
-            });
 
-            function reveal() {
-                elements.forEach(el => {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top < window.innerHeight * 0.9) {
-                        el.style.opacity = 1;
-                        el.style.transform = "translateY(0)";
-                    }
-                });
-            }
+    </main>
 
-            window.addEventListener("scroll", reveal);
-            reveal();
-        });
-    </script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const projects = [
-                {
-                    number: 1,
-                    name: "Guntur Mirchi Yard",
-                    link: "https://sravan9116.github.io/Guntur-Mirchi-Yard/",
-                    description: "A project showcasing the Guntur Mirchi Yard details and features."
-                },
-                {
-                    number: 2,
-                    name: "Portfolio",
-                    link: "https://sravan9116.github.io/Sravan-Job/",
-                    description: "A personal portfolio website to showcase my projects and skills."
-                },
-
-                {
-                    number: 3,
-                    name: "AVVP-Nagercoil Campus",
-                    link: "https://sravan9116.github.io/Avvp-Nagercoil-Campus/",
-                    description: "A project showcasing the AVVP-Nagercoil campus details and features."
-                },
-                {
-                    number: 4,
-                    name: "Hotel Menu Card",
-                    link: "https://sravan9116.github.io/Hotel/",
-                    description: "A project based on designing an interactive hotel menu card."
-                },
-                {
-                    number: 5,
-                    name: "Mata Amritanandamayi Devi- Life theme",
-                    link: "https://sravan9116.github.io/amma-website/frontend/index.html",
-                    description: "A project based on the life theme of Mata Amritanandamayi Devi."
-                },
-
-            ];
-
-            const tableBody = document.getElementById("projects-table-body");
-
-            projects.forEach(project => {
-                const row = document.createElement("tr");
-
-                row.innerHTML = `
-                            <td>${project.number}</td>
-                            <td>${project.name}</td>
-                            <td><a href="${project.link}" target="_blank" rel="noopener noreferrer">Visit Project &rarr;</a></td>
-                            <td>${project.description}</td>
-                        `;
-
-                tableBody.appendChild(row);
-            });
-        });
-    </script>
-
-    <script>
-        window.addEventListener("load", function () {
-            document.querySelector(".loader-wrapper").style.display = "none";
-            document.getElementById("content").style.display = "block";
-        });
-    </script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const form = document.getElementById('contactForm');
-            const messageDiv = document.getElementById('form-message');
-
-            form.addEventListener('submit', function (event) {
-                event.preventDefault();
-
-                const name = document.getElementById('name').value;
-
-                // Show success message
-                messageDiv.textContent = `✅ Thank you, ${name}! Your message has been received. Mr. Vundela.Sravan Sri Siva Kumar Reddy will contact you as soon as possible.`;
-                messageDiv.classList.add('success');
-
-                // Reset the form
-                form.reset();
-
-                // Hide message after 5 seconds
-                setTimeout(() => {
-                    messageDiv.textContent = '';
-                    messageDiv.classList.remove('success');
-                }, 10000);
-            });
-        });
-    </script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
