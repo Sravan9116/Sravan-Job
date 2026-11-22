@@ -105,6 +105,7 @@ html {
 .loader.done {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 }
 
 .loader-mark {
@@ -1208,110 +1209,573 @@ main {
 }
 
 /* =====================================================================
-   JOURNEY
+   JOURNEY — MILESTONE CONSTELLATION (REDESIGNED)
    ===================================================================== */
-.timeline {
+.journey {
     position: relative;
-    max-width: 900px;
-    margin: 0 auto;
-    width: 100%;
+    overflow: hidden;
 }
 
-.timeline-spine {
+/* Subtle background atmospheric depth glow */
+.journey::before {
+    content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 25%;
     left: 50%;
-    width: 1px;
-    background: var(--line);
+    transform: translate(-50%, -50%);
+    width: 720px;
+    height: 720px;
+    background: radial-gradient(circle, rgba(109, 255, 209, 0.04) 0%, rgba(75, 43, 143, 0.08) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(50px);
+}
+
+/* Editorial Heading Section */
+.journey-header {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto clamp(44px, 7vw, 75px);
+    position: relative;
+    z-index: 2;
+}
+
+.journey-header .section-meta {
+    margin-bottom: 12px;
+    color: var(--signal);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+}
+
+.journey-header .section-title {
+    margin: 0 auto 16px;
+    max-width: none;
+    display: inline-block;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: -0.02em;
+}
+
+.journey-header .section-title::after {
+    left: 50%;
     transform: translateX(-50%);
 }
 
-.timeline-spine span {
+.journey-subtitle {
+    font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+    color: var(--ink-dim);
+    line-height: 1.65;
+    margin: 0 auto 24px;
+    max-width: 640px;
+}
+
+.journey-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.j-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--ink);
+    background: rgba(22, 22, 28, 0.75);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.j-badge i {
+    color: var(--signal);
+    font-size: 0.75rem;
+}
+
+.j-badge:hover {
+    border-color: var(--signal);
+    transform: translateY(-2px);
+}
+
+/* Constellation Container */
+.constellation-journey {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    z-index: 2;
+}
+
+/* The Connecting Constellation Path */
+.constellation-track {
+    position: absolute;
+    top: 35px;
+    bottom: 35px;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.constellation-path {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(243, 241, 236, 0.12) 0px,
+        rgba(243, 241, 236, 0.12) 8px,
+        transparent 8px,
+        transparent 16px
+    );
+}
+
+.constellation-glow-fill {
+    position: absolute;
+    top: 0;
+    left: -1px;
+    width: 4px;
+    height: 0%;
+    background: linear-gradient(180deg, var(--signal) 0%, #38bdf8 50%, var(--ember) 100%);
+    box-shadow: 0 0 12px var(--signal), 0 0 22px rgba(56, 189, 248, 0.35);
+    border-radius: 3px;
+    transition: height 0.1s linear;
+}
+
+/* Milestones Grid */
+.constellation-milestones {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.c-milestone {
+    display: grid;
+    grid-template-columns: 1fr 68px 1fr;
+    column-gap: 36px;
+    align-items: center;
+    position: relative;
+    margin-bottom: 54px;
+}
+
+.c-milestone:last-child {
+    margin-bottom: 0;
+}
+
+/* Center Node Anchor */
+.c-node-anchor {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.c-node {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.c-node-orbit {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed rgba(243, 241, 236, 0.2);
+    border-radius: 50%;
+    transition: transform 0.6s var(--ease), border-color 0.4s ease;
+}
+
+.c-node-core {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    background: #0d0d12;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    color: var(--ink-dim);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s var(--ease);
+}
+
+.c-node-index {
+    position: absolute;
+    bottom: -16px;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    pointer-events: none;
+}
+
+/* Node Color Accents */
+.c-node--signal .c-node-core i { color: var(--signal); }
+.c-node--ember .c-node-core i { color: var(--ember); }
+.c-node--sky .c-node-core i { color: #38bdf8; }
+
+.c-milestone:hover .c-node-orbit,
+.c-milestone.in-view .c-node-orbit {
+    transform: rotate(90deg);
+}
+
+.c-milestone:hover .c-node--signal .c-node-orbit,
+.c-milestone.in-view .c-node--signal .c-node-orbit {
+    border-color: rgba(109, 255, 209, 0.4);
+}
+
+.c-milestone:hover .c-node--ember .c-node-orbit,
+.c-milestone.in-view .c-node--ember .c-node-orbit {
+    border-color: rgba(255, 77, 109, 0.4);
+}
+
+.c-milestone:hover .c-node--sky .c-node-orbit,
+.c-milestone.in-view .c-node--sky .c-node-orbit {
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+.c-milestone:hover .c-node--signal .c-node-core,
+.c-milestone.in-view .c-node--signal .c-node-core {
+    border-color: var(--signal);
+    box-shadow: 0 0 16px rgba(109, 255, 209, 0.35);
+}
+
+.c-milestone:hover .c-node--ember .c-node-core,
+.c-milestone.in-view .c-node--ember .c-node-core {
+    border-color: var(--ember);
+    box-shadow: 0 0 16px rgba(255, 77, 109, 0.35);
+}
+
+.c-milestone:hover .c-node--sky .c-node-core,
+.c-milestone.in-view .c-node--sky .c-node-core {
+    border-color: #38bdf8;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+/* Meta Side (Independent Date pill on opposite side) */
+.c-meta-side {
+    position: relative;
+    z-index: 2;
+}
+
+.c-time-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(20, 20, 26, 0.65);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+}
+
+.c-time-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.c-dot--signal { background: var(--signal); box-shadow: 0 0 6px var(--signal); }
+.c-dot--ember { background: var(--ember); box-shadow: 0 0 6px var(--ember); }
+.c-dot--sky { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+
+.c-time-text {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+}
+
+.c-category-label {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+}
+
+.c-mobile-time {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+/* Left / Right Alternating Slots */
+.c-milestone[data-side="right"] .c-meta-side {
+    grid-column: 1;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.c-milestone[data-side="right"] .c-node-anchor {
+    grid-column: 2;
+}
+
+.c-milestone[data-side="right"] .c-card-side {
+    grid-column: 3;
+}
+
+.c-milestone[data-side="left"] .c-card-side {
+    grid-column: 1;
+}
+
+.c-milestone[data-side="left"] .c-node-anchor {
+    grid-column: 2;
+}
+
+.c-milestone[data-side="left"] .c-meta-side {
+    grid-column: 3;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Milestone Card Surface */
+.c-card-side {
+    position: relative;
+    z-index: 2;
+}
+
+.c-card {
+    background: linear-gradient(150deg, rgba(22, 22, 28, 0.75) 0%, rgba(13, 13, 17, 0.88) 100%);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 28px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: transform 0.4s var(--ease), border-color 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle editorial top light accent */
+.c-card::after {
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 0%;
-    background: linear-gradient(180deg, var(--signal), var(--ember));
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(243, 241, 236, 0.15) 50%, transparent 100%);
 }
 
-.milestone {
-    position: relative;
-    width: 46%;
-    padding: 26px 30px;
-    margin-bottom: 50px;
-    border: 1px solid var(--line);
-    background: rgba(16, 16, 20, 0.55);
-    backdrop-filter: blur(4px);
+.c-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(109, 255, 209, 0.32);
+    box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.7), 0 0 25px rgba(109, 255, 209, 0.1);
 }
 
-.milestone[data-side="left"] {
-    margin-right: auto;
-    text-align: right;
+.c-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
-.milestone[data-side="right"] {
-    margin-left: auto;
+.c-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
 }
 
-.milestone::before {
-    content: '';
-    position: absolute;
-    top: 30px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--bg-void);
-    border: 1px solid var(--signal);
-}
-
-.milestone[data-side="left"]::before {
-    right: -35px;
-}
-
-.milestone[data-side="right"]::before {
-    left: -35px;
-}
-
-.milestone .year {
+.c-tag {
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.c-tag--signal {
+    background: rgba(109, 255, 209, 0.1);
     color: var(--signal);
-    margin-bottom: 8px;
-    display: block;
+    border: 1px solid rgba(109, 255, 209, 0.25);
 }
 
-.milestone h4 {
-    margin: 0 0 6px;
+.c-tag--ember {
+    background: rgba(255, 77, 109, 0.1);
+    color: var(--ember);
+    border: 1px solid rgba(255, 77, 109, 0.25);
+}
+
+.c-tag--sky {
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.c-badge-pill {
+    font-size: 0.7rem;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.c-card-title {
     font-family: var(--display);
-    font-size: 1.15rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
 }
 
-.milestone p {
-    margin: 0;
-    color: var(--ink-dim);
+.c-card-org {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.c-card-org i {
+    color: var(--signal);
+    font-size: 0.72rem;
+}
+
+.c-card-desc {
+    font-family: var(--body);
     font-size: 0.92rem;
+    line-height: 1.62;
+    color: var(--ink-dim);
+    margin: 0 0 16px;
 }
 
-@media (max-width: 760px) {
+.c-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(243, 241, 236, 0.06);
+    font-size: 0.74rem;
+    color: var(--muted);
+}
 
-    .milestone,
-    .milestone[data-side="left"],
-    .milestone[data-side="right"] {
-        width: 100%;
-        margin-left: 0;
-        text-align: left;
-        padding-left: 44px;
+.c-card-footer i {
+    color: var(--signal);
+    font-size: 0.76rem;
+}
+
+/* =====================================================================
+   RESPONSIVE DESIGN FOR JOURNEY
+   ===================================================================== */
+@media (max-width: 960px) {
+    .c-milestone {
+        column-gap: 24px;
+        grid-template-columns: 1fr 56px 1fr;
+    }
+    
+    .c-card {
+        padding: 20px 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .constellation-track {
+        left: 24px;
     }
 
-    .milestone[data-side="left"]::before,
-    .milestone[data-side="right"]::before {
-        left: 8px;
+    .c-milestone {
+        grid-template-columns: 48px 1fr !important;
+        column-gap: 18px;
+        margin-bottom: 36px;
     }
 
-    .timeline-spine {
-        left: 12px;
+    .c-meta-side {
+        display: none !important;
+    }
+
+    .c-mobile-time {
+        display: inline-flex;
+    }
+
+    .c-node-anchor {
+        grid-column: 1 !important;
+        align-self: flex-start;
+        padding-top: 4px;
+    }
+
+    .c-card-side {
+        grid-column: 2 !important;
+    }
+
+    .c-card {
+        padding: 18px 20px;
+    }
+
+    .c-card-title {
+        font-size: 1.15rem;
+    }
+
+    .journey-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .journey-badges {
+        gap: 8px;
+    }
+
+    .j-badge {
+        font-size: 0.7rem;
+        padding: 5px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .constellation-track {
+        left: 20px;
+    }
+
+    .c-milestone {
+        grid-template-columns: 40px 1fr !important;
+        column-gap: 14px;
+        margin-bottom: 30px;
+    }
+
+    .c-node {
+        width: 40px;
+        height: 40px;
+    }
+
+    .c-node-core {
+        width: 28px;
+        height: 28px;
+        font-size: 0.72rem;
+    }
+
+    .c-card {
+        padding: 16px 16px;
+    }
+
+    .c-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .c-card-title {
+        font-size: 1.08rem;
     }
 }
 

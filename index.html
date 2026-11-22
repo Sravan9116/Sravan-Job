@@ -16,6 +16,7 @@
 
     <link rel="stylesheet" href="Style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -221,12 +222,29 @@
 
         <!-- ================= JOURNEY ================= -->
         <section id="journey" class="section journey" data-atmo="violet" data-enter="left">
-            <div class="section-meta mono">05 / JOURNEY</div>
-            <h2 class="section-title">How I got here</h2>
+            <div class="journey-header">
+                <div class="section-meta mono">// 05 · CAREER STORY &amp; MILESTONES</div>
+                <h2 class="section-title">How I Got Here</h2>
+                <p class="journey-subtitle">
+                    A continuous evolution of learning, building, competing, and creating — from academic foundations to high-impact hackathons, production platforms, and global research collaborations.
+                </p>
+                <div class="journey-badges mono">
+                    <span class="j-badge"><i class="fas fa-graduation-cap"></i> CSE '27 · Amrita</span>
+                    <span class="j-badge"><i class="fas fa-rocket"></i> 5 Shipped Systems</span>
+                    <span class="j-badge"><i class="fas fa-award"></i> 2x SIH Selections</span>
+                    <span class="j-badge"><i class="fas fa-satellite-dish"></i> GPS &amp; Telemetry Focus</span>
+                </div>
+            </div>
 
-            <div class="timeline" id="timeline">
-                <div class="timeline-spine"><span id="timelineFill"></span></div>
-                <!-- populated by script.js from JOURNEY_DATA -->
+            <!-- Milestone Constellation -->
+            <div class="constellation-journey" id="timeline">
+                <div class="constellation-track" aria-hidden="true">
+                    <div class="constellation-path"></div>
+                    <div class="constellation-glow-fill" id="timelineFill"></div>
+                </div>
+                <div class="constellation-milestones" id="journeyList">
+                    <!-- populated dynamically by script.js from JOURNEY_DATA -->
+                </div>
             </div>
         </section>
 

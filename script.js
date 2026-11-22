@@ -54,16 +54,136 @@ const PROJECTS_DATA = [
 ];
 
 const JOURNEY_DATA = [
-  { year: "2020 – 2021", title: "Matriculation (SSC)", desc: "Bashyam Public School, Guntur — CGPA 10" },
-  { year: "2022 – 2024", title: "Intermediate", desc: "Sri Chaitanya Junior College, Guntur — 77.0%" },
-  { year: "2024 – Present", title: "BTech, Computer Science", desc: "Amrita Vishwa Vidyapeetham, Nagercoil — CGPA 8.36" },
-  { year: "Sep 2024", title: "MirchiYard shipped", desc: "First full-stack platform built for real farmers." },
-  { year: "2024", title: "SIH 2024 — Team Leader", desc: "Led \"Elite Hexagon\"; selected from inter-campus round." },
-  { year: "Feb – Apr 2025", title: "AVVP Nagercoil Site", desc: "Designed and shipped the institutional website." },
-  { year: "Jul 2025", title: "IKS Academic Platform", desc: "Built role-based dashboards for student research." },
-  { year: "Sep 2025", title: "SIH 2025 + HUT Lab", desc: "Map integration for \"Recurverse\"; pothole-detection hardware project." },
-  { year: "Ongoing", title: "Industrial Collaborative Project", desc: "Team T28 selected with SMART Center & UTC, Chattanooga." },
-  { year: "Jan 2026", title: "Rapid Routes", desc: "Current focus: GPS-accurate routing tools." },
+  {
+    id: "01",
+    year: "2020 – 2021",
+    category: "Foundations",
+    categoryLabel: "ACADEMIC FOUNDATION",
+    icon: "fas fa-school",
+    title: "Matriculation (SSC)",
+    org: "Bashyam Public School · Guntur",
+    badge: "10.0 CGPA",
+    desc: "Graduated secondary school with a perfect 10 CGPA, establishing core discipline and passion for mathematics, analytical reasoning, and computer science.",
+    highlight: "Scored 10/10 Grade Points",
+    accent: "signal"
+  },
+  {
+    id: "02",
+    year: "2022 – 2024",
+    category: "Higher Secondary",
+    categoryLabel: "PRE-UNIVERSITY",
+    icon: "fas fa-atom",
+    title: "Intermediate (MPC)",
+    org: "Sri Chaitanya Junior College · Guntur",
+    badge: "Score: 77.0%",
+    desc: "Completed intermediate curriculum with Mathematics, Physics, and Chemistry, cultivating structured problem-solving speed and algorithmic thinking.",
+    highlight: "Core STEM Specialization",
+    accent: "sky"
+  },
+  {
+    id: "03",
+    year: "2024 – Present",
+    category: "Undergraduate",
+    categoryLabel: "HIGHER EDUCATION",
+    icon: "fas fa-graduation-cap",
+    title: "B.Tech in Computer Science & Engineering",
+    org: "Amrita Vishwa Vidyapeetham · Nagercoil",
+    badge: "CGPA 8.36",
+    desc: "Currently in 3rd Year (5th Sem). Actively architecting full-stack web platforms, leading campus hackathon teams, and conducting IoT sensor research.",
+    highlight: "Consistently Top Academic Standing",
+    accent: "signal"
+  },
+  {
+    id: "04",
+    year: "Sep 2024",
+    category: "Shipped Platform",
+    categoryLabel: "PRODUCTION SOFTWARE",
+    icon: "fas fa-seedling",
+    title: "MirchiYard Platform",
+    org: "Production Agri-Tech Solution",
+    badge: "First Shipped Product",
+    desc: "Shipped first full-stack production platform for real agricultural communities, integrating real-time market mandi prices, government welfare schemes, and structured data handling.",
+    highlight: "Live Production Deployment for Farmers",
+    accent: "ember"
+  },
+  {
+    id: "05",
+    year: "2024",
+    category: "Hackathon & Leadership",
+    categoryLabel: "NATIONAL COMPETITION",
+    icon: "fas fa-trophy",
+    title: "SIH 2024 — Team Leader",
+    org: "Smart India Hackathon · Software Edition",
+    badge: "Inter-Campus Selection",
+    desc: "Led team 'Elite Hexagon' (Team ID: TH1589) tackling Problem Statement SIH1589 — an end-to-end digital platform for agricultural supply chain and market transparency.",
+    highlight: "Selected from Competitive Campus Round",
+    accent: "ember"
+  },
+  {
+    id: "06",
+    year: "Feb – Apr 2025",
+    category: "Institutional Web",
+    categoryLabel: "CAMPUS ENGINEERING",
+    icon: "fas fa-university",
+    title: "AVVP Nagercoil Official Site",
+    org: "Amrita Vishwa Vidyapeetham Campus",
+    badge: "Official Campus Platform",
+    desc: "Designed and engineered the official responsive institutional website for Nagercoil Campus, featuring academic curricula, campus facilities, and streamlined user inquiries.",
+    highlight: "Delivered Complete Institutional UX",
+    accent: "signal"
+  },
+  {
+    id: "07",
+    year: "Jul 2025",
+    category: "Full-Stack Portal",
+    categoryLabel: "ACADEMIC SYSTEM",
+    icon: "fas fa-laptop-code",
+    title: "IKS Academic Research Platform",
+    org: "Indian Knowledge Systems Research",
+    badge: "Role-Based Access",
+    desc: "Engineered an academic submission portal enabling students to submit research papers with an administrative approval pipeline, role-based permissions, and dynamic telemetry dashboards.",
+    highlight: "Role-Based Multi-Tier Architecture",
+    accent: "sky"
+  },
+  {
+    id: "08",
+    year: "Sep 2025",
+    category: "IoT & Telemetry",
+    categoryLabel: "HARDWARE & SOFTWARE",
+    icon: "fas fa-microchip",
+    title: "SIH 2025 + HUT Lab",
+    org: "Smart India Hackathon · Hardware Edition",
+    badge: "Hardware Selection",
+    desc: "Engineered real-time map integration, GPS positioning, and telemetry dashboard for 'Recurverse' — an AI and IoT-enabled vehicle for automated pothole detection and pipeline leak monitoring.",
+    highlight: "IoT Hardware & Geospatial Mapping",
+    accent: "ember"
+  },
+  {
+    id: "09",
+    year: "2025 – Ongoing",
+    category: "Global Research",
+    categoryLabel: "INTERNATIONAL ALLIANCE",
+    icon: "fas fa-globe-americas",
+    title: "Industrial Collaborative Opportunity Project",
+    org: "SMART Center & UTC, Chattanooga (US)",
+    badge: "Selected Team (T28)",
+    desc: "Selected as team T28 to collaborate with Sustainable Mobility Automotive Research Technology (SMART) Center and The University of Tennessee at Chattanooga on advanced mobility and sustainable engineering.",
+    highlight: "International Research Partnership",
+    accent: "signal"
+  },
+  {
+    id: "10",
+    year: "Jan 2026 – Present",
+    category: "Core Systems",
+    categoryLabel: "CURRENT FLAGSHIP",
+    icon: "fas fa-route",
+    title: "Rapid Routes",
+    org: "High-Precision Geospatial Routing",
+    badge: "Active Focus",
+    desc: "Developing a web routing platform focused on sub-meter GPS accuracy calibration, real-time map telemetry, and optimized latency routing graphs for navigation.",
+    highlight: "Advanced Spatial Calibration Engine",
+    accent: "signal"
+  }
 ];
 
 const GITHUB_USER = "sravan9116";
@@ -110,6 +230,7 @@ function runLoader() {
         loader.classList.add("done");
         document.body.classList.add("loaded");
         playHeroIntro();
+        setTimeout(() => { loader.style.display = "none"; }, 600);
       }, 350);
     } else {
       if (fill) fill.style.width = n + "%";
@@ -206,19 +327,70 @@ function playHeroIntro() {
 })();
 
 /* =====================================================================
-   BUILD: JOURNEY TIMELINE
+   BUILD: JOURNEY MILESTONE CONSTELLATION
    ===================================================================== */
 (function buildJourney() {
-  const el = document.getElementById("timeline");
+  const el = document.getElementById("journeyList");
   if (!el) return;
-  const items = JOURNEY_DATA.map((m, i) => `
-    <div class="milestone" data-side="${i % 2 === 0 ? 'left' : 'right'}">
-      <span class="year mono">${m.year}</span>
-      <h4>${m.title}</h4>
-      <p>${m.desc}</p>
-    </div>
-  `).join("");
-  el.insertAdjacentHTML("beforeend", items);
+  const items = JOURNEY_DATA.map((m, i) => {
+    const isEven = i % 2 === 0;
+    const side = isEven ? "left" : "right";
+    const accent = m.accent || "signal";
+    const accentClass = `c-tag--${accent}`;
+
+    return `
+      <article class="c-milestone" data-side="${side}" data-index="${m.id}">
+        <!-- Date / Metadata side (desktop) -->
+        <div class="c-meta-side">
+          <div class="c-time-pill mono">
+            <span class="c-time-dot c-dot--${accent}"></span>
+            <span class="c-time-text">${m.year}</span>
+          </div>
+          <span class="c-category-label mono">${m.categoryLabel || m.category}</span>
+        </div>
+
+        <!-- Center Constellation Node -->
+        <div class="c-node-anchor">
+          <div class="c-node c-node--${accent}">
+            <div class="c-node-orbit"></div>
+            <div class="c-node-core">
+              <i class="${m.icon}"></i>
+            </div>
+            <span class="c-node-index mono">${m.id}</span>
+          </div>
+        </div>
+
+        <!-- Content Card side -->
+        <div class="c-card-side">
+          <div class="c-card">
+            <div class="c-card-header">
+              <div class="c-card-tags">
+                <span class="c-tag ${accentClass}">${m.category}</span>
+                ${m.badge ? `<span class="c-badge-pill mono">${m.badge}</span>` : ""}
+              </div>
+              <div class="c-mobile-time mono">
+                <span class="c-time-dot c-dot--${accent}"></span>
+                ${m.year}
+              </div>
+            </div>
+
+            <h3 class="c-card-title">${m.title}</h3>
+            <p class="c-card-org mono"><i class="fas fa-map-marker-alt"></i> ${m.org}</p>
+            <p class="c-card-desc">${m.desc}</p>
+
+            ${m.highlight ? `
+              <div class="c-card-footer mono">
+                <i class="fas fa-check-circle"></i>
+                <span>${m.highlight}</span>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  el.innerHTML = items;
 })();
 
 /* =====================================================================
@@ -282,22 +454,49 @@ function initSectionReveals() {
     );
   });
 
-  // Journey milestones — alternate
-  gsap.utils.toArray(".milestone").forEach((m) => {
+  // Journey constellation milestones
+  gsap.utils.toArray(".c-milestone").forEach((m) => {
+    const card = m.querySelector(".c-card");
+    const node = m.querySelector(".c-node");
+    const meta = m.querySelector(".c-meta-side");
     const side = m.getAttribute("data-side");
-    const fromX = side === "left" ? -80 : 80;
-    gsap.fromTo(m,
-      { opacity: 0, x: prefersReducedMotion ? 0 : fromX, scale: 0.94 },
-      { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: m, start: "top 85%", toggleActions: "play none none reverse" } }
-    );
+    const fromX = side === "left" ? -40 : 40;
+
+    ScrollTrigger.create({
+      trigger: m,
+      start: "top 85%",
+      onEnter: () => m.classList.add("in-view"),
+      onLeaveBack: () => m.classList.remove("in-view")
+    });
+
+    if (prefersReducedMotion) {
+      gsap.set([card, node, meta], { opacity: 1, x: 0, y: 0, scale: 1 });
+    } else {
+      gsap.fromTo(node,
+        { scale: 0.5, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.8)",
+          scrollTrigger: { trigger: m, start: "top 85%", toggleActions: "play none none reverse" } }
+      );
+      gsap.fromTo(card,
+        { opacity: 0, x: fromX, y: 20 },
+        { opacity: 1, x: 0, y: 0, duration: 0.8, ease: "power3.out",
+          scrollTrigger: { trigger: m, start: "top 82%", toggleActions: "play none none reverse" } }
+      );
+      if (meta) {
+        gsap.fromTo(meta,
+          { opacity: 0, x: -fromX * 0.5 },
+          { opacity: 1, x: 0, duration: 0.7, ease: "power2.out",
+            scrollTrigger: { trigger: m, start: "top 82%", toggleActions: "play none none reverse" } }
+        );
+      }
+    }
   });
 
   // Timeline spine fill
   gsap.to("#timelineFill", {
     height: "100%",
     ease: "none",
-    scrollTrigger: { trigger: "#timeline", start: "top 70%", end: "bottom 60%", scrub: 0.6 }
+    scrollTrigger: { trigger: "#timeline", start: "top 70%", end: "bottom 65%", scrub: 0.5 }
   });
 
   // Stat counters
