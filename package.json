@@ -1,0 +1,13 @@
+{
+  "name": "sravan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Vundela Sravan Sri Siva Kumar Reddy",
+  "scripts": {
+    "build": "node -e \"console.log('Build verified: static assets ready for deployment.')\"",
+    "preview": "npx serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

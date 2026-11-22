@@ -88,29 +88,46 @@ if (!prefersReducedMotion && typeof Lenis !== "undefined") {
 /* =====================================================================
    LOADER
    ===================================================================== */
-window.addEventListener("load", () => {
+let loaderInitialized = false;
+function runLoader() {
+  if (loaderInitialized) return;
+  loaderInitialized = true;
+
   const loader = document.getElementById("loader");
   const fill = document.getElementById("loaderFill");
   const pct = document.getElementById("loaderPct");
+  if (!loader) return;
+
   let n = 0;
   const timer = setInterval(() => {
     n += Math.random() * 18;
     if (n >= 100) {
       n = 100;
       clearInterval(timer);
-      fill.style.width = "100%";
-      pct.textContent = "100%";
+      if (fill) fill.style.width = "100%";
+      if (pct) pct.textContent = "100%";
       setTimeout(() => {
         loader.classList.add("done");
         document.body.classList.add("loaded");
         playHeroIntro();
       }, 350);
     } else {
-      fill.style.width = n + "%";
-      pct.textContent = Math.floor(n) + "%";
+      if (fill) fill.style.width = n + "%";
+      if (pct) pct.textContent = Math.floor(n) + "%";
     }
   }, 90);
-});
+}
+
+if (document.readyState === "complete") {
+  runLoader();
+} else {
+  window.addEventListener("load", runLoader);
+  // Failsafe: start loader even if slow external CDN assets delay window.load
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(runLoader, 500);
+  });
+  setTimeout(runLoader, 1800);
+}
 
 /* =====================================================================
    HERO INTRO TIMELINE
@@ -663,7 +680,7 @@ function initStatFlicker() {
 }
 
 
-document.addEventListener("DOMContentLoaded", () => {
+function initApp() {
   initSectionReveals();
   initAtmosphere();
   initRail();
@@ -682,4 +699,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initStatFlicker();     // new
   loadGithub();
   ScrollTrigger.refresh();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
