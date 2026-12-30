@@ -4,466 +4,769 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VSSSKR Portfolio</title>
+    <title>VSSSKREDDY_FSDeveloper</title>
     <meta name="description"
-        content="Portfolio of Vundela Sravan Sri Siva Kumar Reddy — full-stack developer and BTech CSE student.">
+        content="Portfolio of Vundela Sravan Sri Siva Kumar Reddy — Full-Stack Developer, B.Tech CSE 3rd Year (6th Sem), Amrita Vishwa Vidyapeetham.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
+    <script>
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("js-anim");
+        }
+    </script>
     <link rel="stylesheet" href="Style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-    <!-- ================= LOADER ================= -->
-    <div class="loader" id="loader">
-        <div class="loader-mark">VS</div>
-        <div class="loader-bar"><span id="loaderFill"></span></div>
-        <div class="loader-pct" id="loaderPct">0%</div>
-    </div>
-
-    <!-- ================= CUSTOM CURSOR (desktop only) ================= -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"><span id="cursorLabel"></span></div>
-    <div class="spotlight" id="spotlight" aria-hidden="true"></div>
-
-    <!-- ================= AMBIENT BACKGROUND ================= -->
-    <div class="bg-system" aria-hidden="true">
-        <div class="bg-grid"></div>
-        <div class="bg-noise"></div>
-        <div class="bg-glow bg-glow--a"></div>
-        <div class="bg-glow bg-glow--b"></div>
-        <div class="bg-glow bg-glow--c"></div>
-    </div>
-
-    <div class="embers" aria-hidden="true"></div>
-
-    <!-- ================= CENTER SIGNAL RAIL ================= -->
-    <nav class="rail" id="rail" aria-label="Section progress">
-        <div class="rail-track"><span class="rail-fill" id="railFill"></span></div>
-        <ul class="rail-nodes" id="railNodes">
-            <li data-target="hero"><button aria-label="Hero"></button></li>
-            <li data-target="about"><button aria-label="About"></button></li>
-            <li data-target="skills"><button aria-label="Skills"></button></li>
-            <li data-target="projects"><button aria-label="Projects"></button></li>
-            <li data-target="hackathon"><button aria-label="Hackathons"></button></li>
-            <li data-target="journey"><button aria-label="Journey"></button></li>
-            <li data-target="achievements"><button aria-label="Achievements"></button></li>
-            <li data-target="collaboration"><button aria-label="Collaboration"></button></li>
-            <li data-target="certifications"><button aria-label="Certifications"></button></li>
-            <li data-target="github"><button aria-label="GitHub"></button></li>
-            <li data-target="contact"><button aria-label="Contact"></button></li>
-        </ul>
-    </nav>
-
-    <!-- ================= FLOATING NAV ================= -->
+    <!-- ================= TOP FLOATING NAVIGATION ================= -->
     <header class="topnav" id="topnav">
-        <a href="#hero" class="topnav-mark">V.SRAVAN</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
-        <ul class="topnav-links" id="topnavLinks">
-            <li><a href="#about" data-label="About">About</a></li>
-            <li><a href="#skills" data-label="Skills">Skills</a></li>
-            <li><a href="#projects" data-label="Projects">Projects</a></li>
-            <li><a href="#hackathon" data-label="Hackathons">Hackathons</a></li>
-            <li><a href="#journey" data-label="Journey">Journey</a></li>
-            <li><a href="#achievements" data-label="Achievements">Achievements</a></li>
-            <li><a href="#github" data-label="GitHub">GitHub</a></li>
-            <li><a href="#contact" data-label="Contact">Contact</a></li>
-        </ul>
+        <a href="#hero" class="topnav-mark">
+            <span class="brand-circle" aria-hidden="true">VS</span>
+            <span>Vundela Sravan Sri Siva Kumar Reddy</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+            <ul class="topnav-links" id="topnavLinks">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Toolkit</a></li>
+                <li><a href="#recognitions">Highlights</a></li>
+                <li><a href="#timeline">Journey</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="nav-drawer-only"><a href="#sriteva">SRITEVA</a></li>
+                <li class="nav-drawer-only"><a href="#placed">PLACED</a></li>
+                <li class="nav-drawer-only"><a href="#github">GitHub</a></li>
+                <li class="nav-drawer-resume">
+                    <a href="Sravan Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="Sravan Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume">
+                Resume ↗
+            </a>
+            <a href="#contact" class="nav-talk">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Let's talk</span>
+            </a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="topnavLinks">
+                <span>Menu</span>
+            </button>
+        </div>
+
+        <div class="nav-progress" aria-hidden="true">
+            <span class="nav-progress-fill" id="navProgressFill"></span>
+        </div>
     </header>
 
-    <main id="scrollContainer">
+    <main id="mainContent">
 
-        <!-- ================= HERO ================= -->
-        <section id="hero" class="section hero" data-atmo="violet">
-            <div class="hero-text">
-                <div class="hero-meta mono">
-                    <span>BTECH · CSE · 3RD YEAR 5TH SEM</span>
-                    <span>AMRITA VISHWA VIDYAPEETHAM</span>
-                    <span>NAGERCOIL, INDIA</span>
-                </div>
+        <!-- ================= HERO (3D LETTER ROLL + SEAMLESS PORTRAIT CUTOUT) ================= -->
+        <section id="hero" class="section hero">
+            <div class="hero-backdrop-word" id="heroBackdropWord" aria-hidden="true">
+                <div class="backdrop-letter-line" id="backdropWordPrimary">PORTFOLIO</div>
+            </div>
 
-                <div class="hero-core">
-                    <p class="hero-eyebrow mono">// PORTFOLIO — 2026</p>
-                    <h1 class="hero-title">
-                        <span class="line">Hi, I'm</span>
-                        <span class="line hero-name">Vundela Sravan Sri<br>Siva Kumar Reddy</span>
-                    </h1>
-                    <div class="hero-roles mono" id="heroRoles">
-                        <span class="role-word active">Full-Stack Developer</span>
-                        <span class="role-word">Problem Solver</span>
-                        <span class="role-word">Team Leader</span>
-                        <span class="role-word">Editor</span>
+            <div class="hero-stage-grid">
+                <!-- Left Editorial Copy & Switch -->
+                <div class="hero-left-col" id="heroTextGroup">
+                    <div class="hero-kicker-pills">
+                        <span>B.Tech CSE · 3rd Year 6th Sem</span>
+                        <span>Amrita Vishwa Vidhyapeetham Nagercoil</span>
                     </div>
-                    <p class="hero-sub">
-                        I design and ship working web systems — routing tools, campus platforms,
-                        and hackathon products built end to end.
-                    </p>
-                    <div class="hero-cta">
-                        <a href="#projects" class="btn btn-primary magnetic">View Work</a>
-                        <a href="#contact" class="btn btn-ghost magnetic">Get in touch</a>
-                    </div>
-                </div>
-            </div>
 
-            <div class="hero-portrait" id="heroPortrait">
-                <div class="portrait-frame">
-                    <img src="Photo id.jpeg" alt="Vundela Sravan" id="profilePortrait">
-                    <span class="scan-line"></span>
-                </div>
-                <span class="portrait-tag mono">/ V.SRAVAN</span>
-            </div>
+                        <h1 class="hero-headline" id="heroHeadline">
+                            I design in code...<br>
+                            <span class="muted-phrase">I ship live products...</span>
+                        </h1>
 
-            <div class="scroll-cue mono">
-                <span>SCROLL TO EXPLORE</span>
-                <div class="scroll-cue-line"><i></i></div>
-            </div>
-        </section>
-
-        <!-- ================= ABOUT ================= -->
-        <section id="about" class="section about" data-atmo="violet" data-enter="right">
-            <div class="section-meta mono">01 / ABOUT</div>
-            <div class="about-grid">
-                <div class="about-copy">
-                    <p class="about-line" data-speed="slow">I build</p>
-                    <p class="about-line" data-speed="fast">practical,</p>
-                    <p class="about-line" data-speed="slow">reliable</p>
-                    <p class="about-line about-line--accent" data-speed="fast">web systems.</p>
-                </div>
-                <div class="about-body">
-                    <p>
-                        I'm a Third-year Computer Science student at Amrita Vishwa Vidyapeetham, Nagercoil,
-                        currently holding an 8.01 CGPA. Outside coursework I lead hackathon teams, ship
-                        full-stack platforms for real campus and community use cases, and compete
-                        competitively in badminton.
-                    </p>
-                    <p>
-                        My work spans routing and GPS-accuracy tooling, IoT-adjacent hardware
-                        projects, and academic platforms — usually as the person doing both the
-                        engineering and the coordinating.
-                    </p>
-                    <div class="about-coords mono">
-                        <span>LAT 8.1778° N</span>
-                        <span>LON 77.4278° E</span>
-                        <span>STATUS: BUILDING</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= SKILLS ================= -->
-        <section id="skills" class="section skills" data-atmo="cyan" data-enter="left">
-            <div class="section-meta mono">02 / STACK</div>
-            <h2 class="section-title">What I work with</h2>
-
-            <div class="constellation" id="constellation">
-                <!-- populated by script.js from SKILLS_DATA -->
-            </div>
-            <p class="constellation-hint mono">hover a node</p>
-        </section>
-
-        <!-- ================= PROJECTS ================= -->
-        <section id="projects" class="section projects" data-atmo="ember">
-            <div class="section-meta mono">03 / PROJECTS</div>
-            <h2 class="section-title">Selected work</h2>
-
-            <div class="project-list" id="projectList">
-                <!-- populated by script.js from PROJECTS_DATA -->
-            </div>
-        </section>
-
-        <!-- ================= HACKATHONS ================= -->
-        <section id="hackathon" class="section hackathon" data-atmo="ember" data-enter="right">
-            <div class="section-meta mono">04 / HACKATHONS</div>
-            <h2 class="section-title">Where I've competed</h2>
-
-            <div class="hackathon-list">
-                <article class="hackathon-card" data-side="right">
-                    <div class="hackathon-media">
-                        <img src="Hack1.jpg" alt="Hackathon 1" class="hack-img">
-                        <img src="hackathon1_certificate.jpg" alt="Hackathon 1 Certificate"
-                            class="hack-img hack-img--cert">
-                    </div>
-                    <div class="hackathon-info">
-                        <span class="mono hackathon-tag">SIH 2024 · Software</span>
-                        <h3>Elite Hexagon</h3>
-                        <p>
-                            Problem Statement SIH1589 — Digital Platform for Agriculture Supply Chain / Market
-                            Digitization. Team ID TH1589. Role: Team Leader &amp; Full-stack Developer / Problem-Solver.
+                        <p class="hero-sub" id="heroSubText">
+                            building full-stack platforms, commerce stores,
+                            and GPS tools end to end.
                         </p>
-                        <p class="mono hackathon-status">✓ Selected from the inter-campus round</p>
-                    </div>
-                </article>
 
-                <article class="hackathon-card" data-side="left">
-                    <div class="hackathon-media">
-                        <img src="Hack2-1.jpg" alt="Hackathon 2" class="hack-img">
-                        <img src="hackathon1_certificate.jpg" alt="Hackathon 2 Certificate"
-                            class="hack-img hack-img--cert">
+                        <div class="hero-live-status">
+                            <span class="live-dot live-dot--green" aria-hidden="true"></span>
+                            <span id="heroStatusText">Sravan Reddy · 6th Sem · CGPA 8.11 · Open to roles</span>
+                        </div>
+
+                        <div class="hero-actions-row">
+                                    <div class="hero-mode-toggle is-portfolio" id="heroModeToggle" role="tablist"
+                                        aria-label="Switch hero focus mode">
+                                        <span class="hero-mode-thumb" id="heroModeThumb" aria-hidden="true"></span>
+                                        <button type="button" role="tab" aria-selected="false"
+                                            class="mode-pill mode-switch-btn" data-hero-mode="builder">
+                                            <span aria-hidden="true">⚡</span>
+                                            <span>Builder</span>
+                                    </button>
+                                    <button type="button" role="tab" aria-selected="true"
+                                        class="mode-pill mode-switch-btn is-active" data-hero-mode="portfolio">
+                                        <span aria-hidden="true">◫</span>
+                                        <span>Portfolio</span>
+                                </button>
+                            </div>
+                            <a href="Sravan Resume.pdf" target="_blank" rel="noopener noreferrer"
+                                class="mode-pill mode-pill--outline">
+                                Resume (PDF) ↗
+                            </a>
+                        </div>
+                </div>
+
+                <!-- Center Borderless Studio Portrait Cutout Overlapping Giant Wordmark -->
+                <div class="hero-center-portrait" id="heroPortrait">
+                    <div class="portrait-plinth" id="heroPortraitStage">
+                        <div class="portrait-cutout-wrap">
+                            <img src="portrait-cutout.png" alt="Vundela Sravan Sri Siva Kumar Reddy"
+                                id="profilePortrait">
+                        </div>
+
+                        <div class="orbit-chip orbit-chip--tl" data-parallax-chip="-1">
+                            <span class="chip-dot chip-dot--ink" aria-hidden="true"></span>
+                            <span>React · Node · Supabase</span>
+                        </div>
+                        <div class="orbit-chip orbit-chip--tr" data-parallax-chip="1">
+                            <span class="chip-dot chip-dot--green" aria-hidden="true"></span>
+                            <span>sriteva.com live</span>
+                        </div>
+                        <div class="orbit-chip orbit-chip--br" data-parallax-chip="1">
+                            <span class="chip-dot chip-dot--ink" aria-hidden="true"></span>
+                            <span>2x SIH Selected</span>
+                        </div>
                     </div>
-                    <div class="hackathon-info">
-                        <span class="mono hackathon-tag">SIH 2025 · Hardware</span>
-                        <h3>Recurverse</h3>
-                        <p>
-                            Problem Statement 25085 — AI Driven IoT Enabled Precise Water Leakage Detection System
-                            for Public Pipelines. Team ID TH25. Role: Map integration (software / app development).
-                        </p>
-                        <p class="mono hackathon-status">✓ Selected from the inter-campus round</p>
+                </div>
+
+                <!-- Right Crisp Stat Numbers + Scroll Trigger -->
+                <div class="hero-right-metrics" id="heroMetricsGroup">
+                    <div class="metric-item">
+                        <span class="metric-num">6</span>
+                        <span class="metric-label">Products Shipped</span>
                     </div>
-                </article>
+                    <div class="metric-item">
+                        <span class="metric-num">11</span>
+                        <span class="metric-label">Core Stack</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-num">8.11</span>
+                        <span class="metric-label">B.Tech CGPA</span>
+                    </div>
+                    <a href="#work" class="hero-scroll-indicator" id="scrollCue">
+                        <span aria-hidden="true">↓</span>
+                        <span>SCROLL</span>
+                    </a>
+                </div>
             </div>
         </section>
 
-        <!-- ================= JOURNEY ================= -->
-        <section id="journey" class="section journey" data-atmo="violet" data-enter="left">
-            <div class="journey-header">
-                <div class="section-meta mono">// 05 · CAREER STORY &amp; MILESTONES</div>
-                <h2 class="section-title">How I Got Here</h2>
+        <!-- ================= ABOUT COMPACT BAND ================= -->
+        <section id="about" class="section about-band">
+            <div class="about-band-inner" data-scrub-card>
+                <div class="about-photo-pill" data-photo-stable="true">
+                    <img src="Profile.jpg" alt="Vundela Sravan on Amrita campus">
+                    <div class="about-photo-cap">
+                        <strong>Amrita Vishwa Vidyapeetham</strong>
+                        <span>Nagercoil · B.Tech CSE 6th Sem · CGPA 8.11</span>
+                    </div>
+                </div>
+                <div class="about-story-copy">
+                    <span class="section-eyebrow">01 · ABOUT</span>
+                    <h2>Building practical systems <span class="muted-phrase">from database to interface.</span></h2>
+                    <p>
+                        I'm a 3rd-year (6th Semester) Computer Science student at Amrita Vishwa Vidyapeetham, Nagercoil
+                        holding an <strong>8.11 CGPA</strong>. Outside coursework, I personally designed and shipped
+                        <strong>sriteva.com</strong>, led Smart India Hackathon teams in software and IoT hardware
+                        rounds,
+                        interned remotely at <strong>PLACED</strong>, and compete in campus and district badminton.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= WORK / SELECTED PRODUCTS (SCRUBBED STACK + STICKY INDEX + SRITEVA) ================= -->
+        <section id="work" class="section work-section">
+            <div class="work-layout" id="projects">
+                <div class="work-cards-column" id="projectList">
+                    <!-- Populated from WORK_DATA in script.js (SRITEVA + 5 engineering systems) -->
+                </div>
+
+                <aside class="work-sticky-index">
+                    <div class="work-index-sticky-inner">
+                        <div class="work-counter-row mono" aria-live="polite">
+                            <span class="work-counter-slot">
+                                <span class="work-counter-reel" id="workCounterReel">
+                                    <span>01</span>
+                                    <span>02</span>
+                                    <span>03</span>
+                                    <span>04</span>
+                                    <span>05</span>
+                                    <span>06</span>
+                                </span>
+                            </span>
+                            <span class="work-counter-total">/ 06</span>
+                            <span class="sr-only" id="workCounter">01 / 06</span>
+                        </div>
+                        <h2 class="work-heading">Selected work</h2>
+                        <p class="work-subheading muted-phrase">Six products, from concept to live systems.</p>
+                        <p class="work-hint">Scroll or pick a project</p>
+
+                        <div class="work-wheel-viewport" id="workWheelViewport">
+                            <ul class="work-index-list" id="workIndexList">
+                                <!-- Populated by script.js -->
+                            </ul>
+                        </div>
+
+                        <div class="sriteva-spotlight-box" id="sriteva">
+                            <div class="sriteva-head-bar">
+                                <div class="sriteva-brand-pair">
+                                    <img src="https://www.sriteva.com/assets/brand/logo.png"
+                                        onerror="this.onerror=null;this.src='sriteva-logo.png';"
+                                        alt="SRITEVA official logo" class="sriteva-emblem-img">
+                                    <div>
+                                        <strong class="sriteva-title-word">SRITEVA · శ్రితేవ</strong>
+                                        <span class="sriteva-loc">Guntur, Andhra Pradesh</span>
+                                    </div>
+                                </div>
+                                <span class="live-pill">Live · sriteva.com</span>
+                            </div>
+
+                            <p class="sriteva-copy">
+                                Personally built and published the full-stack e-commerce website (frontend + backend)
+                                and companion app for Guntur's Andhra sweets &amp; homemade pickles — featuring
+                                <strong>Categories</strong>, <strong>Food-Type Filters</strong>, <strong>Price
+                                    Filters</strong>,
+                                <strong>Pack-Size Filters</strong>, <strong>Search</strong>, <strong>Sorting</strong>,
+                                <strong>Wishlist</strong>, and <strong>Shopping Cart</strong> alongside
+                                <strong>Story</strong>,
+                                <strong>Craft</strong>, and <strong>Contact</strong>.
+                            </p>
+
+                            <div class="sriteva-prod-strip" aria-label="Featured products from sriteva.com">
+                                <figure class="sriteva-prod-thumb">
+                                    <img src="https://www.sriteva.com/assets/products/traditional-sunnundalu.png"
+                                        onerror="this.onerror=null;this.src='sriteva-prod-1.png';"
+                                        alt="Traditional Sunnundalu from sriteva.com">
+                                    <figcaption>Sunnundalu</figcaption>
+                                </figure>
+                                <figure class="sriteva-prod-thumb">
+                                    <img src="https://www.sriteva.com/assets/products/andhra-chicken-pickle.png"
+                                        onerror="this.onerror=null;this.src='sriteva-prod-2.png';"
+                                        alt="Andhra Chicken Pickle from sriteva.com">
+                                    <figcaption>Chicken Pickle</figcaption>
+                                </figure>
+                                <figure class="sriteva-prod-thumb">
+                                    <img src="https://www.sriteva.com/assets/products/andhra-prawn-pickle.png"
+                                        onerror="this.onerror=null;this.src='sriteva-prod-3.png';"
+                                        alt="Andhra Prawn Pickle from sriteva.com">
+                                    <figcaption>Prawn Pickle</figcaption>
+                                </figure>
+                            </div>
+
+                            <div class="sriteva-actions-bar">
+                                <a href="https://sriteva.com" target="_blank" rel="noopener noreferrer"
+                                    class="mode-pill mode-pill--solid">
+                                    Visit sriteva.com ↗
+                                </a>
+                                <span class="app-slot-pill">App demo video pending upload</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ================= EXPERIENCE HUB (PINNED SCROLL STAGE + RADIAL CONNECTORS + PLACED & SRITEVA LOGOS) ================= -->
+        <section id="experience" class="section experience-section">
+            <div class="exp-scroll-track" id="expScrollTrack">
+                <div class="exp-sticky-stage">
+                    <div class="section-centered-head exp-head">
+                        <span class="section-eyebrow">My experience</span>
+                        <h2 class="display-two-tone">
+                            Where I've built, <span class="muted-phrase">and what I shipped.</span>
+                        </h2>
+                    </div>
+
+                    <div class="exp-selector-strip" id="expSelectorStrip" role="tablist"
+                        aria-label="Experience and Leadership roles">
+                        <!-- Populated by script.js with brand logo thumbnails -->
+                    </div>
+
+                        <div class="exp-hub-grid" id="placed">
+                            <!-- Left Details Column (Clean Reel-Matched Hairline Stack) -->
+                            <div class="exp-specs-col" id="expSpecsCol">
+                                <!-- Populated dynamically by script.js -->
+                            </div>
+
+                                    <!-- Center Hub Avatar + Multi-Branch Scroll-Drawn SVG Connectors -->
+                                    <div class="exp-center-hub" aria-hidden="true">
+                                        <svg class="exp-connector-svg" id="expConnectorSvg" viewBox="0 0 260 420"
+                                            fill="none">
+                                            <path class="exp-branch" d="M130 210 C76 210, 62 48, 6 48" />
+                                            <path class="exp-branch" d="M130 210 C78 210, 62 126, 6 126" />
+                                            <path class="exp-branch" d="M130 210 C80 210, 62 204, 6 204" />
+                                            <path class="exp-branch" d="M130 210 C78 210, 62 292, 6 292" />
+                                            <path class="exp-branch" d="M130 210 C76 210, 62 374, 6 374" />
+                                            <path class="exp-branch exp-branch--main" d="M130 210 L254 210" />
+                                            <circle class="exp-node-dot" cx="252" cy="210" r="4" />
+                                        </svg>
+                                        <div class="exp-avatar-ring">
+                                            <img src="portrait-cutout.png" alt="" class="exp-avatar-img">
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Floating Brand Logo & Milestone Spotlight -->
+                                    <div class="exp-brand-stage" id="expBrandStage">
+                                        <!-- Populated dynamically by script.js -->
+                                    </div>
+                                </div>
+
+                                <div class="exp-controls">
+                                    <button type="button" class="exp-next-btn" id="expPrevBtn"
+                                        aria-label="Previous role">‹</button>
+                                    <div class="exp-progress-track" aria-hidden="true">
+                                        <span class="exp-progress-fill" id="expProgressFill"></span>
+                                    </div>
+                                    <span class="mono exp-step-indicator" id="expStepIndicator">01 / 04</span>
+                                    <button type="button" class="exp-next-btn" id="expNextBtn"
+                                        aria-label="Next role">›</button>
+                                </div>
+                            </div>
+                        </div>
+        </section>
+
+        <!-- ================= TOOLKIT / SKILLS (PINNED RADIAL ORBIT + TICK RING) ================= -->
+        <section id="skills" class="section toolkit-section">
+            <div class="toolkit-scroll-track" id="toolkitScrollTrack">
+                <div class="toolkit-sticky-stage">
+                    <div class="section-centered-head toolkit-head">
+                        <h2 class="display-two-tone">
+                            My toolkit, <span class="muted-phrase">from stack to production.</span>
+                        </h2>
+                        <div class="skills-filter" role="group" aria-label="Filter skills by category">
+                            <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All
+                                (11)</button>
+                            <button type="button" class="filter-chip" data-filter="Programming"
+                                aria-pressed="false">Programming</button>
+                            <button type="button" class="filter-chip" data-filter="Frontend"
+                                aria-pressed="false">Frontend</button>
+                            <button type="button" class="filter-chip" data-filter="Backend & DB"
+                                aria-pressed="false">Backend
+                                &amp; DB</button>
+                            <button type="button" class="filter-chip" data-filter="Foundations"
+                                aria-pressed="false">Foundations</button>
+                        </div>
+                    </div>
+
+                        <div class="toolkit-orbit-layout" id="constellationLayout">
+                            <div class="constellation toolkit-side-cloud toolkit-side-cloud--left"
+                                id="constellationLeft">
+                            </div>
+
+                                    <div class="toolkit-orbit-center" aria-hidden="true">
+                                        <svg class="orbit-gauge-svg" id="orbitGaugeSvg" viewBox="0 0 260 260"
+                                            fill="none">
+                                            <!-- Radial tick dial generated by script.js -->
+                                        </svg>
+                                        <div class="orbit-core-copy">
+                                            <strong id="orbitCountNum">11</strong>
+                                            <span class="muted-phrase">tools. Zero handoffs.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="constellation toolkit-side-cloud toolkit-side-cloud--right"
+                                        id="constellationRight">
+                                    </div>
+                                </div>
+
+                                <div class="toolkit-inspector-pill" id="toolkitInspector" aria-live="polite">
+                                    <span class="inspector-tag">SCROLL, CLICK OR HOVER ANY SKILL</span>
+                                    <strong id="inspectorName">Full-Stack Engineering Stack</strong>
+                                    <span id="inspectorDesc" class="muted-phrase">Python, Java, React.js, Node.js,
+                                        PostgreSQL, MySQL
+                                        &amp;
+                                        DSA across shipped builds.</span>
+                                </div>
+                            </div>
+                        </div>
+        </section>
+
+        <!-- ================= HIGHLIGHTS MAP (PINNED PIN-DROP POLAROIDS + 10-MILESTONE JOURNEY) ================= -->
+        <section id="journey" class="section journey-section">
+            <div class="section-centered-head" data-scrub-card>
+                <span class="section-eyebrow">Highlights &amp; Journey</span>
+                <h2 class="display-two-tone">
+                    Built across <span class="muted-phrase">four cities &amp; campus arenas.</span>
+                </h2>
                 <p class="journey-subtitle">
-                    A continuous evolution of learning, building, competing, and creating — from academic foundations to high-impact hackathons, production platforms, and global research collaborations.
+                    Hackathon selections, production builds, sports victories, and global research — pinned where each
+                    happened.
                 </p>
-                <div class="journey-badges mono">
-                    <span class="j-badge"><i class="fas fa-graduation-cap"></i> CSE '27 · Amrita</span>
-                    <span class="j-badge"><i class="fas fa-rocket"></i> 5 Shipped Systems</span>
-                    <span class="j-badge"><i class="fas fa-award"></i> 2x SIH Selections</span>
-                    <span class="j-badge"><i class="fas fa-satellite-dish"></i> GPS &amp; Telemetry Focus</span>
+                <div class="journey-badges" id="journeyBadges">
+                    <!-- Populated with inline SVG icons by script.js -->
                 </div>
             </div>
 
-            <!-- Milestone Constellation -->
-            <div class="constellation-journey" id="timeline">
-                <div class="constellation-track" aria-hidden="true">
-                    <div class="constellation-path"></div>
-                    <div class="constellation-glow-fill" id="timelineFill"></div>
-                </div>
-                <div class="constellation-milestones" id="journeyList">
-                    <!-- populated dynamically by script.js from JOURNEY_DATA -->
-                </div>
-            </div>
+                <!-- Interactive Map + Pinned Scrubbed Polaroid Pin-Drop Stage -->
+                <div class="map-scroll-track" id="recognitions">
+                    <div class="map-sticky-stage">
+                        <div class="map-story-stage" id="mapStoryStage">
+                            <div class="dotted-map-canvas" aria-hidden="true">
+                                <svg class="map-dots-svg" viewBox="0 0 1180 620" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <pattern id="mapDotMatrix" x="0" y="0" width="13" height="13"
+                                        patternUnits="userSpaceOnUse">
+                                        <circle cx="3.5" cy="3.5" r="2.05" fill="#bcbcc6" />
+                                    </pattern>
+                                    <path
+                                        d="M110 185 Q215 118 345 158 Q385 228 310 296 Q262 346 322 442 Q264 510 198 446 Q160 326 100 258 Z"
+                                        fill="url(#mapDotMatrix)" />
+                                    <path
+                                        d="M472 136 Q602 98 742 138 Q882 126 1022 198 Q1048 310 946 376 Q858 394 795 438 Q736 376 660 344 Q585 426 542 508 Q478 462 482 316 Q445 242 472 136 Z"
+                                        fill="url(#mapDotMatrix)" />
+                                    <path d="M906 436 Q994 418 1046 468 Q1036 538 960 552 Q896 528 906 436 Z"
+                                        fill="url(#mapDotMatrix)" />
+                                </svg>
+
+                                    <!-- Dynamic Pin-to-Polaroid Curved Tethers (desktop pinned stage) -->
+                                    <svg class="map-tethers-svg" id="mapTethersSvg" viewBox="0 0 1180 620"
+                                        preserveAspectRatio="none">
+                                        <path class="map-tether" data-tether="0"
+                                            d="M778 352 C610 340, 340 280, 140 165" />
+                                        <path class="map-tether" data-tether="1"
+                                            d="M778 352 C700 260, 620 205, 578 165" />
+                                        <path class="map-tether" data-tether="2"
+                                            d="M790 318 C850 250, 960 220, 1040 165" />
+                                        <path class="map-tether" data-tether="3"
+                                            d="M790 318 C865 340, 950 365, 1040 330" />
+                                        <path class="map-tether" data-tether="4"
+                                            d="M768 346 C590 385, 360 375, 140 330" />
+                                        <path class="map-tether" data-tether="5"
+                                            d="M778 352 C700 355, 640 360, 578 345" />
+                                        <path class="map-tether" data-tether="6"
+                                            d="M276 262 C360 400, 480 510, 590 548" />
+                                        <circle class="map-pulse-pin" data-pin="6" cx="276" cy="262" r="5" />
+                                        <circle class="map-pulse-pin" data-pin="2" cx="790" cy="318" r="5" />
+                                        <circle class="map-pulse-pin" data-pin="0" cx="778" cy="352" r="5" />
+                                        <circle class="map-pulse-pin" data-pin="4" cx="768" cy="346" r="5" />
+                                    </svg>
+
+                                            <span class="map-pin-label" data-pin-label="6"
+                                                style="left: 23.5%; top: 38%;">• Chattanooga
+                                                (UTC)</span>
+                                            <span class="map-pin-label" data-pin-label="2"
+                                                style="left: 62%; top: 44%;">• Guntur &amp;
+                                                Chennai</span>
+                                            <span class="map-pin-label" data-pin-label="0"
+                                                style="left: 60%; top: 58%;">• Nagercoil ·
+                                                Amritapuri</span>
+                                        </div>
+
+                                    <!-- Scrubbed Floating Polaroid Evidence Deck (ALL 17 real assets wired) -->
+                                    <div class="polaroid-grid" id="polaroidGrid">
+                                        <article class="polaroid-card map-pin-card" data-pin-card="0" data-scrub-card
+                                            data-stagger="0" data-tilt="-3">
+                                            <span class="polaroid-pin" aria-hidden="true"></span>
+                                            <button type="button" class="media-zoom-btn" data-zoom-src="Hack1.jpg"
+                                                data-zoom-caption="SIH 2024 — Team Elite Hexagon (TH1589)">
+                                                <img src="Hack1.jpg" alt="Smart India Hackathon 2024 cohort photo">
+                                                <span class="zoom-badge">View ↗</span>
+                                            </button>
+                                            <div class="polaroid-body">
+                                                <strong>SIH 2024 · Elite Hexagon</strong>
+                                                <span class="muted-phrase">TH1589 · Team Leader · Inter-Campus
+                                                    Selected</span>
+                                            </div>
+                                        </article>
+
+                                        <article class="polaroid-card map-pin-card" data-pin-card="1" data-scrub-card
+                                            data-stagger="1" data-tilt="2.5">
+                                            <span class="polaroid-pin" aria-hidden="true"></span>
+                                            <div class="polaroid-pair">
+                                                <button type="button" class="media-zoom-btn" data-zoom-src="Hack2.jpg"
+                                                    data-zoom-caption="SIH 2025 — Presenting Technical Approach for Recurverse">
+                                                    <img src="Hack2.jpg" alt="Sravan presenting Recurverse at SIH 2025">
+                                                    <span class="zoom-badge">View ↗</span>
+                                                </button>
+                                                <button type="button" class="media-zoom-btn" data-zoom-src="Hack2-1.jpg"
+                                                    data-zoom-caption="SIH 2025 — Team Recurverse Hardware Demonstration">
+                                                    <img src="Hack2-1.jpg" alt="Team Recurverse hardware demonstration">
+                                                    <span class="zoom-badge">View ↗</span>
+                                                </button>
+                                            </div>
+                                            <div class="polaroid-body">
+                                                <strong>SIH 2025 · Recurverse</strong>
+                                                <span class="muted-phrase">TH25 · IoT Hardware &amp; Map Software</span>
+                                            </div>
+                                        </article>
+
+                                        <article class="polaroid-card map-pin-card" data-pin-card="2" data-scrub-card
+                                            data-stagger="2" data-tilt="-2">
+                                            <span class="polaroid-pin" aria-hidden="true"></span>
+                                            <div class="polaroid-pair">
+                                                <button type="button" class="media-zoom-btn" data-zoom-src="ic.jpg"
+                                                    data-zoom-caption="Inter-Campus Badminton — Amrita Chennai Campus">
+                                                    <img src="ic.jpg"
+                                                        alt="Intercampus Badminton at Amrita Chennai Campus">
+                                                    <span class="zoom-badge">View ↗</span>
+                                                </button>
+                                                <button type="button" class="media-zoom-btn"
+                                                    data-zoom-src="andhratour.jpg"
+                                                    data-zoom-caption="Adudham Andhra District Badminton Runner-up">
+                                                    <img src="andhratour.jpg" alt="Adudham Andhra Badminton Tournament">
+                                                    <span class="zoom-badge">View ↗</span>
+                                                </button>
+                                            </div>
+                                            <div class="polaroid-body">
+                                                <strong>Badminton · 1st Campus &amp; District</strong>
+                                                <span class="muted-phrase">Nagercoil (22-03-2025) &amp; Guntur
+                                                    Runner-up</span>
+                                            </div>
+                                        </article>
+
+                                        <article class="polaroid-card map-pin-card" data-pin-card="3" data-scrub-card
+                                            data-stagger="3" data-tilt="3">
+                                            <span class="polaroid-pin" aria-hidden="true"></span>
+                                            <div class="polaroid-pair">
+                                                <button type="button" class="media-zoom-btn"
+                                                    data-zoom-src="andhracerf.jpg"
+                                                    data-zoom-caption="Adudham Andhra District Trophies">
+                                                    <img src="andhracerf.jpg" alt="Adudham Andhra District Trophies">
+                                                    <span class="zoom-badge">View ↗</span>
+                                                </button>
+                                                <button type="button" class="media-zoom-btn" data-zoom-src="stry.jpg"
+                                                    data-zoom-caption="Short Story Writing 1st Prize Certificate">
+                                                    <img src="stry.jpg" alt="Story Writing 1st Prize Certificate">
+                                                    <span class="zoom-badge">View ↗</span>
+                                                </button>
+                                            </div>
+                                            <div class="polaroid-body">
+                                                <strong>Literary &amp; Athletic Honors</strong>
+                                                <span class="muted-phrase">1st Prize Short Story (09-04-2025)</span>
+                                            </div>
+                                        </article>
+
+                                                <article class="polaroid-card map-pin-card" data-pin-card="4"
+                                                    data-scrub-card data-stagger="4" data-tilt="-2.5">
+                                                    <span class="polaroid-pin" aria-hidden="true"></span>
+                                                    <div class="polaroid-pair">
+                                                        <button type="button" class="media-zoom-btn"
+                                                            data-zoom-src="ammaprogram.jpg"
+                                                            data-zoom-caption="Volunteering for Amma's Program">
+                                                            <img src="ammaprogram.jpg"
+                                                                alt="Volunteering for Amma's Program">
+                                                            <span class="zoom-badge">View ↗</span>
+                                                        </button>
+                                                        <button type="button" class="media-zoom-btn"
+                                                            data-zoom-src="volunter.jpg"
+                                                            data-zoom-caption="Volunteering Certificate — Amritavijayam 2025">
+                                                            <img src="volunter.jpg" alt="Volunteering Certificate">
+                                                            <span class="zoom-badge">View ↗</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="polaroid-body">
+                                                        <strong>Community &amp; Volunteering</strong>
+                                                        <span class="muted-phrase">Amritavijayam Crowd Management</span>
+                                                    </div>
+                                                </article>
+
+                                                <article class="polaroid-card map-pin-card" data-pin-card="5"
+                                                    data-scrub-card data-stagger="5" data-tilt="2">
+                                                    <span class="polaroid-pin" aria-hidden="true"></span>
+                                                    <div class="polaroid-pair">
+                                                        <button type="button" class="media-zoom-btn"
+                                                            data-zoom-src="idol.jpg"
+                                                            data-zoom-caption="Eco-Friendly Ganesh Idol Making — IKS Club Event">
+                                                            <img src="idol.jpg"
+                                                                alt="Eco-Friendly Ganesh Idol Making Event">
+                                                            <span class="zoom-badge">View ↗</span>
+                                                        </button>
+                                                        <button type="button" class="media-zoom-btn"
+                                                            data-zoom-src="stry1.jpg"
+                                                            data-zoom-caption="Short Story Manuscript — Chalk Dust and Choice's">
+                                                            <img src="stry1.jpg" alt="Story Writing manuscript">
+                                                            <span class="zoom-badge">View ↗</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="polaroid-body">
+                                                        <strong>IKS &amp; Campus Initiatives</strong>
+                                                        <span class="muted-phrase">Eco Idol (26-08-2025) &amp;
+                                                            Manuscript</span>
+                                                    </div>
+                                                </article>
+
+                                                <article class="polaroid-card polaroid-card--wide map-pin-card"
+                                                    data-pin-card="6" data-scrub-card data-stagger="6" data-tilt="0">
+                                                    <div class="collab-strip-media">
+                                                        <img src="Hut.jpg" alt="SMART Center, Amritapuri"
+                                                            class="partner-logo">
+                                                        <img src="Us.png"
+                                                            alt="University of Tennessee at Chattanooga logo"
+                                                            class="partner-logo">
+                                                        <button type="button" class="cert-zoom-chip"
+                                                            data-zoom-src="google-cloud-cybersecurity-certificate.png"
+                                                            data-zoom-caption="Google Cloud Cybersecurity Certificate">
+                                                            <img src="google-cloud-cybersecurity-certificate.png"
+                                                                alt="Google Cloud Cybersecurity Certificate badge">
+                                                            <span>Google Cloud Cybersecurity ↗</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="polaroid-body">
+                                                        <strong>Global Research (T28) &amp; Cloud Security
+                                                            Credential</strong>
+                                                        <span class="muted-phrase">SMART Center Amritapuri × UTC
+                                                            Chattanooga, US · Google
+                                                            Cloud
+                                                            Cybersecurity</span>
+                                                    </div>
+                                                </article>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 10-Milestone Career Journey (Distinct Icons, Zero Numbers, Zero Center Vertical Track) -->
+                            <div class="constellation-journey" id="timeline">
+                                <div class="constellation-milestones" id="journeyList">
+                                    <!-- populated dynamically by script.js from JOURNEY_DATA -->
+                                </div>
+                            </div>
         </section>
 
-        <!-- ================= ACHIEVEMENTS ================= -->
-        <section id="achievements" class="section achievements" data-atmo="ember" data-enter="right">
-            <div class="section-meta mono">06 / ACHIEVEMENTS</div>
-            <h2 class="section-title">By the numbers</h2>
-
-            <div class="stat-grid" id="statGrid">
-                <div class="stat">
-                    <span class="stat-num" data-count="2">0</span>
-                    <span class="stat-label">Hackathons</span>
+        <!-- ================= LIVE GITHUB STRIP ================= -->
+        <section id="github" class="section github-section">
+            <div class="github-head" data-scrub-card>
+                <div>
+                    <span class="section-eyebrow">Open Source · @<span id="githubHandle">sravan9116</span></span>
+                    <h2 class="github-title">Live from GitHub</h2>
                 </div>
-                <div class="stat">
-                    <span class="stat-num" data-count="5">0</span>
-                    <span class="stat-label">Shipped Projects</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-num" data-count="6">0</span>
-                    <span class="stat-label">Recognitions</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-num" data-count="11">0</span>
-                    <span class="stat-label">Technologies</span>
-                </div>
+                <a href="https://github.com/sravan9116" target="_blank" rel="noopener noreferrer"
+                    class="mode-pill mode-pill--outline">
+                    View @sravan9116 ↗
+                </a>
             </div>
-
-            <div class="achievement-grid" id="achievementGrid">
-                <article class="achievement-card">
-                    <div class="achievement-media">
-                        <img src="badminton_match.jpg" alt="Badminton Tournament">
-                        <img src="badminton_certificate.jpg" alt="Badminton Tournament Certificate">
-                    </div>
-                    <h4>🏆 Campus Badminton Tournament</h4>
-                    <p>1st place, Seniors vs Juniors — Amrita Vishwa Vidyapeetham, Nagercoil, 22-03-2025.</p>
-                </article>
-
-                <article class="achievement-card">
-                    <div class="achievement-media">
-                        <img src="ic.jpg" alt="Intercampus Badminton">
-                        <img src="intercampus_certificate.jpg" alt="Intercampus Certificate">
-                    </div>
-                    <h4>🏸 Inter-Campus Badminton Tournament</h4>
-                    <p>Represented Nagercoil Campus at Amrita Chennai Campus, 10-08-2025.</p>
-                </article>
-
-                <article class="achievement-card">
-                    <div class="achievement-media">
-                        <img src="idol.jpg" alt="Ganesh Idol Making Event">
-                        <img src="ganesh_idol_certificate.jpg" alt="Ganesh Idol Certificate">
-                    </div>
-                    <h4>🎨 Eco-Friendly Ganesh Idol Making</h4>
-                    <p>IKS Club event, 26-08-2025 — sustainable creativity and cultural promotion.</p>
-                </article>
-
-                <article class="achievement-card">
-                    <div class="achievement-media">
-                        <img src="ammaprogram.jpg" alt="Volunteering for Amma's Program">
-                        <img src="volunter.jpg" alt="Volunteering Certificate">
-                    </div>
-                    <h4>🤝 Volunteering — Amma's Program</h4>
-                    <p>Crowd Management Team for Chancellor Amma Mata Amritanandamayi Devi's event.</p>
-                </article>
-
-                <article class="achievement-card">
-                    <div class="achievement-media">
-                        <img src="andhratour.jpg" alt="Adudham Andhra Badminton Tournament">
-                        <img src="andhracerf.jpg" alt="Adudham Andhra Badminton Tournament Certificate">
-                    </div>
-                    <h4>🏆 Adudham Andhra Badminton Tournament</h4>
-                    <p>Runner-up, district-level, organized by CM Jagan Mohan Reddy, 2023 — Guntur district.</p>
-                </article>
-
-                <article class="achievement-card">
-                    <div class="achievement-media">
-                        <img src="stry1.jpg" alt="Story Writing">
-                        <img src="stry.jpg" alt="Story Writing Certificate">
-                    </div>
-                    <h4>✍️ Short Story Writing</h4>
-                    <p>1st prize, Linguistics Club — Amrita Vishwa Vidyapeetham, Nagercoil, 09-04-2025.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- ================= COLLABORATIVE PROJECT ================= -->
-        <section id="collaboration" class="section collaboration" data-atmo="violet" data-enter="left">
-            <div class="section-meta mono">07 / COLLABORATION</div>
-            <h2 class="section-title">Industrial partnership</h2>
-
-            <div class="collab-card">
-                <p>
-                    🚀 Our team <strong>(T28)</strong> has been <span class="accent-text">selected</span> for the
-                    Industrial Collaborative Opportunity Project, in partnership with:
-                </p>
-                <ul class="partner-list">
-                    <li>
-                        <img src="Hut.jpg" alt="SMART Center Logo" class="partner-logo">
-                        <span>Sustainable Mobility Automotive Research Technology (SMART) Center, Amritapuri</span>
-                    </li>
-                    <li>
-                        <img src="Us.png" alt="UTC Logo" class="partner-logo">
-                        <span>The University of Tennessee at Chattanooga (UTC), US</span>
-                    </li>
-                </ul>
-                <p>
-                    This collaboration offers an opportunity to contribute to cutting-edge innovations in
-                    mobility, sustainability, and technology — with hands-on global exposure.
-                </p>
-                <p class="mono collab-tagline">// TOGETHER, BUILDING SOLUTIONS FOR A SMARTER FUTURE</p>
-            </div>
-        </section>
-
-        <!-- ================= CERTIFICATIONS ================= -->
-        <section id="certifications" class="section certifications" data-atmo="cyan" data-enter="left">
-            <div class="section-meta mono">08 / CERTIFICATIONS</div>
-            <h2 class="section-title">Certifications</h2>
-            <div class="empty-state">
-                <p class="mono">// none published yet</p>
-                <p>This section will list certifications as they're completed.</p>
-            </div>
-        </section>
-
-        <!-- ================= GITHUB ================= -->
-        <section id="github" class="section github" data-atmo="cyan" data-enter="right">
-            <div class="section-meta mono">09 / GITHUB</div>
-            <h2 class="section-title">Live from GitHub</h2>
-            <p class="github-handle mono">@<span id="githubHandle">sravan9116</span></p>
-
             <div class="github-grid" id="githubGrid">
-                <p class="github-status mono">Loading repositories…</p>
+                <p class="github-status">Loading repositories…</p>
             </div>
-            <a href="https://github.com/sravan9116" target="_blank" rel="noopener"
-                class="btn btn-ghost magnetic github-link">View full profile →</a>
         </section>
 
-        <!-- ================= CONTACT ================= -->
-        <section id="contact" class="section contact" data-atmo="violet" data-enter="left">
-            <div class="section-meta mono">10 / CONTACT</div>
-
-            <div class="contact-hero">
-                <h2 class="contact-title">Let's build<br>something.</h2>
-                <div class="contact-portrait">
-                    <div class="portrait-frame portrait-frame--sm">
-                        <img src="Photo id.jpeg" alt="Vundela Sravan">
-                        <span class="scan-line"></span>
-                    </div>
-                    <span class="portrait-tag mono">/ V.SRAVAN</span>
+        <!-- ================= CONTACT INVITE (LIGHT) + OBSIDIAN FOOTER ================= -->
+        <section id="contact" class="section contact-cta-section">
+            <div class="contact-center-cta" data-scrub-card>
+                <div class="contact-mini-avatar">
+                    <img src="portrait-cutout.png" alt="Vundela Sravan">
                 </div>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-links">
-                    <a href="mailto:Sonofgopall@gmail.com" class="contact-row magnetic">
-                        <span class="contact-row-label mono">EMAIL</span>
-                        <span class="contact-row-value">Sonofgopall@gmail.com</span>
-                        <span class="contact-row-arrow">↗</span>
-                    </a>
-                    <a href="tel:+917901013355" class="contact-row magnetic">
-                        <span class="contact-row-label mono">PHONE</span>
-                        <span class="contact-row-value">+91 7901013355</span>
-                        <span class="contact-row-arrow">↗</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/vssskr" target="_blank" rel="noopener"
-                        class="contact-row magnetic">
-                        <span class="contact-row-label mono">LINKEDIN</span>
-                        <span class="contact-row-value">/in/vssskr</span>
-                        <span class="contact-row-arrow">↗</span>
-                    </a>
-                    <a href="https://www.instagram.com/mr._.chinnu_56/profilecard" target="_blank" rel="noopener"
-                        class="contact-row magnetic">
-                        <span class="contact-row-label mono">INSTAGRAM</span>
-                        <span class="contact-row-value">@mr._.chinnu_56</span>
-                        <span class="contact-row-arrow">↗</span>
-                    </a>
+                <h2 class="contact-cta-heading">
+                    Have something to build?<br>
+                    <span class="muted-phrase">Let's make it real.</span>
+                </h2>
+                <div class="contact-cta-buttons">
+                    <a href="mailto:Sonofgopall@gmail.com" class="mode-pill mode-pill--solid">Email Sravan →</a>
+                    <button type="button" class="mode-pill mode-pill--outline" id="copyEmailBtn">Copy Email
+                        Address</button>
+                    <a href="Sravan Resume.pdf" target="_blank" rel="noopener noreferrer"
+                        class="mode-pill mode-pill--outline">Resume (PDF) ↗</a>
+                </div>
+                <p class="contact-availability">
+                    Open to full-stack internships &amp; builds · B.Tech CSE 6th Sem · CGPA 8.11
+                </p>
+                <div class="contact-social-row">
+                    <a href="https://www.linkedin.com/in/vssskr" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/sravan9116" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.instagram.com/mr._.chinnu_56/profilecard" target="_blank"
+                        rel="noopener noreferrer">Instagram</a>
+                    <a href="tel:+917901013355">+91 7901013355</a>
                 </div>
 
-                <form id="contactForm" class="contact-form">
-                    <div class="field">
-                        <input type="text" id="name" required>
-                        <label for="name">Your name</label>
+                <form id="contactForm" class="contact-inline-form">
+                    <div class="field-row">
+                        <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name"
+                            aria-label="Your name">
+                        <input type="email" id="email" name="email" required autocomplete="email"
+                            placeholder="Your email" aria-label="Your email">
                     </div>
-                    <div class="field">
-                        <input type="email" id="email" required>
-                        <label for="email">Your email</label>
-                    </div>
-                    <div class="field">
-                        <textarea id="message" rows="4" required></textarea>
-                        <label for="message">Message</label>
-                    </div>
-                    <button type="submit" class="btn btn-primary magnetic">Send message</button>
-                    <p id="formMsg" class="mono"></p>
+                    <textarea id="message" name="message" rows="3" required
+                        placeholder="Tell me about your team, project, or opportunity..."
+                        aria-label="Message"></textarea>
+                    <button type="submit" class="mode-pill mode-pill--solid">Send message →</button>
+                    <p id="formMsg" aria-live="polite"></p>
                 </form>
             </div>
         </section>
 
-        <div class="ticker">
-            <div class="ticker-track">
-                <span>FULL-STACK DEVELOPER</span><span class="dot">✦</span>
-                <span>PROBLEM SOLVER</span><span class="dot">✦</span>
-                <span>TEAM LEADER</span><span class="dot">✦</span>
-                <span>BUILDER</span><span class="dot">✦</span>
-                <span>FULL-STACK DEVELOPER</span><span class="dot">✦</span>
-                <span>PROBLEM SOLVER</span><span class="dot">✦</span>
-                <span>TEAM LEADER</span><span class="dot">✦</span>
-                <span>BUILDER</span><span class="dot">✦</span>
-            </div>
-        </div>
+        <!-- ================= GIANT OBSIDIAN FOOTER ================= -->
+        <footer class="obsidian-footer">
+            <div class="footer-top-grid">
+                <div class="footer-identity">
+                    <a href="mailto:Sonofgopall@gmail.com" class="footer-email">Sonofgopall@gmail.com</a>
+                    <p class="footer-loc">Nagercoil / Guntur, India · B.Tech CSE 6th Sem · CGPA 8.11</p>
+                </div>
 
-        <!-- ================= FOOTER ================= -->
-        <footer class="footer">
-            <span class="mono">© 2026 VUNDELA SRAVAN SRI SIVA KUMAR REDDY</span>
-            <a href="#hero" class="footer-top magnetic">Back to top ↑</a>
+                <div class="footer-cols">
+                    <div class="footer-col">
+                        <span class="footer-col-title">WORK &amp; ROLES</span>
+                        <ul>
+                            <li><a href="#sriteva">SRITEVA Store</a></li>
+                            <li><a href="#placed">PLACED Intern</a></li>
+                            <li><a href="#work">Rapid Routes</a></li>
+                            <li><a href="#work">Smart Road System</a></li>
+                            <li><a href="#work">IKS Academic Platform</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <span class="footer-col-title">ELSEWHERE</span>
+                        <ul>
+                            <li><a href="https://sriteva.com" target="_blank" rel="noopener noreferrer">sriteva.com</a>
+                            </li>
+                            <li><a href="https://www.linkedin.com/in/vssskr" target="_blank"
+                                    rel="noopener noreferrer">LinkedIn</a></li>
+                            <li><a href="https://github.com/sravan9116" target="_blank"
+                                    rel="noopener noreferrer">GitHub</a></li>
+                            <li><a href="https://www.instagram.com/mr._.chinnu_56/profilecard" target="_blank"
+                                    rel="noopener noreferrer">Instagram</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <span class="footer-col-title">CONNECT</span>
+                        <ul>
+                            <li><a href="mailto:Sonofgopall@gmail.com">Email</a></li>
+                            <li><a href="Sravan Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+                            </li>
+                            <li><a href="tel:+917901013355">+91 7901013355</a></li>
+                            <li><a href="#hero">Back to top ↑</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-wordmark" id="footerWordmark" aria-hidden="true">V.SRAVAN</div>
+
+            <div class="footer-bottom-meta">
+                <span>Portfolio of Vundela Sravan Sri Siva Kumar Reddy</span>
+                <span>© 2025 V.SRAVAN</span>
+            </div>
         </footer>
 
     </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <!-- ================= IMAGE LIGHTBOX MODAL ================= -->
+    <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-dialog">
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">✕
+                Close</button>
+            <img src="" alt="" id="lightboxImg">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 
