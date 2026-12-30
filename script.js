@@ -447,7 +447,7 @@ function initExperienceHub() {
   const prevBtn = document.getElementById("expPrevBtn");
   const nextBtn = document.getElementById("expNextBtn");
   if (!strip || !specsCol || !brandStage) {
-    return { setRoleFromScroll() {}, getActiveIdx: () => 0 };
+    return { setRoleFromScroll() { }, getActiveIdx: () => 0 };
   }
 
   let activeIdx = 0;
@@ -584,7 +584,7 @@ function buildSkills() {
   const inspectorName = document.getElementById("inspectorName");
   const inspectorDesc = document.getElementById("inspectorDesc");
   const orbitCountNum = document.getElementById("orbitCountNum");
-  if (!leftEl || !rightEl) return { selectByVisibleIndex() {}, clearUserPin() {} };
+  if (!leftEl || !rightEl) return { selectByVisibleIndex() { }, clearUserPin() { } };
 
   const renderChip = (s, i, sideDir) => `
     <button type="button" class="skill-node" data-group="${s.group}" data-skill-idx="${i}" data-cloud-side="${sideDir}">
@@ -721,7 +721,7 @@ function buildJourney() {
             <h3 class="c-card-title">${m.title}</h3>
             <p class="c-card-org">${m.org}</p>
             <p class="c-card-desc">${m.desc}</p>
-            ${m.highlight ? `<div class="c-card-footer">✓ ${m.highlight}</div>` : ""}
+            ${m.highlight ? `<div class="c-card-footer"><svg class="ui-icon ui-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${m.highlight}</span></div>` : ""}
           </div>
         </div>
       </article>
@@ -1417,7 +1417,7 @@ function initNavMenu() {
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
     const btnSpan = menuBtn.querySelector("span");
-    if (btnSpan) btnSpan.textContent = open ? "✕ Close" : "Menu";
+    if (btnSpan) btnSpan.textContent = open ? "Close" : "Menu";
     document.body.style.overflow = open ? "hidden" : "";
 
     if (open) {
@@ -1548,7 +1548,7 @@ async function loadGithub() {
         </div>
         <div class="repo-meta">
           <span>${r.language || "—"}</span>
-          <span>★ ${r.stargazers_count}</span>
+          <span><svg class="ui-icon ui-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ${r.stargazers_count}</span>
           <span>⑂ ${r.forks_count}</span>
         </div>
       </article>
@@ -1576,7 +1576,7 @@ function initContactActions() {
       const email = "Sonofgopall@gmail.com";
       try {
         await navigator.clipboard.writeText(email);
-        copyBtn.textContent = "✓ Copied: Sonofgopall@gmail.com";
+        copyBtn.textContent = "Copied: Sonofgopall@gmail.com";
       } catch {
         copyBtn.textContent = email;
       }
@@ -1597,7 +1597,7 @@ function initContactActions() {
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
       window.location.href = `mailto:Sonofgopall@gmail.com?subject=${subject}&body=${body}`;
-      msg.textContent = `✓ Opening your email draft to Sonofgopall@gmail.com — thanks, ${name}.`;
+      msg.textContent = `Opening your email draft to Sonofgopall@gmail.com — thanks, ${name}.`;
     });
   }
 }
