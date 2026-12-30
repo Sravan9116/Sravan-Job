@@ -21,7 +21,7 @@ const WORK_DATA = [
     tab: "Commerce · Web + App · 2026",
     badge: "Live · sriteva.com",
     img: "https://www.sriteva.com/assets/story/hero-culinary-scene.png",
-    fallbackImg: "work-sriteva.png",
+    fallbackImg: "assets/images/work-sriteva.png",
     name: "SRITEVA (శ్రితేవ)",
     meta: "GUNTUR · FULL-STACK STOREFRONT & COMPANION APP",
     description:
@@ -33,7 +33,7 @@ const WORK_DATA = [
     num: "02",
     tab: "Geospatial · Routing · 2026",
     badge: "Sub-meter Calibration",
-    img: "work-routes.png",
+    img: "assets/images/work-routes.png",
     name: "Rapid Routes",
     meta: "GPS · ROUTING · REAL-TIME DATA",
     description:
@@ -45,7 +45,7 @@ const WORK_DATA = [
     num: "03",
     tab: "IoT · Sensors · GPS · 2025",
     badge: "HUT Lab Campus Build",
-    img: "Hack2-1.jpg",
+    img: "assets/images/Hack2-1.jpg",
     name: "Smart Road Vehicle System",
     meta: "IOT · TELEMETRY · GEOSPATIAL MAPPING",
     description:
@@ -57,8 +57,8 @@ const WORK_DATA = [
     num: "04",
     tab: "Full-Stack · Auth · 2025",
     badge: "Role-Based Access",
-    img: "work-iks.jpg",
-    fallbackImg: "work-iks.png",
+    img: "assets/images/work-iks.jpg",
+    fallbackImg: "assets/images/work-iks.png",
     name: "IKS Academic Platform",
     meta: "FULL-STACK · APPROVAL WORKFLOW",
     description:
@@ -70,7 +70,7 @@ const WORK_DATA = [
     num: "05",
     tab: "Agri-Tech · Data Portal · 2024",
     badge: "Farmer Portal",
-    img: "work-mirchi.png",
+    img: "assets/images/work-mirchi.png",
     name: "MirchiYard",
     meta: "AGRI-TECH · DATA MANAGEMENT",
     description:
@@ -83,7 +83,7 @@ const WORK_DATA = [
     tab: "Institutional · Web · 2025",
     badge: "Official Campus Site",
     img: "https://sravan9116.github.io/Avvp-Nagercoil-Campus/Campus.jpg",
-    fallbackImg: "work-avvp.jpg",
+    fallbackImg: "assets/images/work-avvp.jpg",
     name: "AVVP Nagercoil Site",
     meta: "INSTITUTIONAL · RESPONSIVE WEB",
     description:
@@ -98,7 +98,7 @@ const EXPERIENCE_DATA = [
     id: "placed",
     tabLabel: "PLACED",
     tabThumb: "https://www.placededu.com/placeduplogo.jpg",
-    tabThumbFallback: "placed-logo.jpg",
+    tabThumbFallback: "assets/images/placed-logo.jpg",
     role: "Technical Intern",
     division: "Product & Technology Division",
     companyLocation: "PLACED · Remote",
@@ -120,7 +120,7 @@ const EXPERIENCE_DATA = [
     id: "sriteva",
     tabLabel: "SRITEVA",
     tabThumb: "https://www.sriteva.com/assets/brand/logo.png",
-    tabThumbFallback: "sriteva-logo.png",
+    tabThumbFallback: "assets/images/sriteva-logo.png",
     role: "Founder & Full-Stack Builder",
     division: "E-Commerce Web Platform & Companion App",
     companyLocation: "SRITEVA (శ్రితేవ) · Guntur, AP",
@@ -142,7 +142,7 @@ const EXPERIENCE_DATA = [
   {
     id: "sih",
     tabLabel: "SIH 2024–25",
-    tabThumb: "Hack1.jpg",
+    tabThumb: "assets/images/Hack1.jpg",
     role: "Team Leader & Map Software Lead",
     division: "Smart India Hackathon (Software & Hardware)",
     companyLocation: "Amrita Nagercoil · Inter-Campus Selected",
@@ -162,7 +162,7 @@ const EXPERIENCE_DATA = [
   {
     id: "utc",
     tabLabel: "SMART × UTC",
-    tabThumb: "Us.png",
+    tabThumb: "assets/images/Us.png",
     role: "Collaborating Researcher (Team T28)",
     division: "Industrial Collaborative Opportunity Project",
     companyLocation: "SMART Center Amritapuri × UTC Chattanooga, US",
@@ -361,25 +361,25 @@ function getBrandLogoMarkup(type) {
     return `
       <div class="placed-logo-wrap">
         <img src="https://www.placededu.com/placeduplogo.jpg" alt="PLACED official logo" class="placed-logo-img"
-             onerror="this.onerror=null;this.src='placed-logo.jpg';">
+             onerror="this.onerror=null;this.src='assets/images/placed-logo.jpg';">
       </div>
     `;
   }
   if (type === "sriteva") {
-    return `<img src="https://www.sriteva.com/assets/brand/logo.png" alt="SRITEVA official logo" class="sriteva-stage-logo" onerror="this.onerror=null;this.src='sriteva-logo.png';">`;
+    return `<img src="https://www.sriteva.com/assets/brand/logo.png" alt="SRITEVA official logo" class="sriteva-stage-logo" onerror="this.onerror=null;this.src='assets/images/sriteva-logo.png';">`;
   }
   if (type === "sih") {
     return `
       <div style="display:flex;align-items:center;gap:12px;">
-        <img src="Hack1.jpg" alt="SIH 2024 Cohort" class="partner-logo" style="height:56px;">
-        <img src="Hack2.jpg" alt="SIH 2025 Presentation" class="partner-logo" style="height:56px;">
+        <img src="assets/images/Hack1.jpg" alt="SIH 2024 Cohort" class="partner-logo" style="height:56px;">
+        <img src="assets/images/Hack2.jpg" alt="SIH 2025 Presentation" class="partner-logo" style="height:56px;">
       </div>
     `;
   }
   return `
     <div style="display:flex;align-items:center;gap:12px;">
-      <img src="Hut.jpg" alt="SMART Center Amritapuri" class="partner-logo" style="height:56px;">
-      <img src="Us.png" alt="University of Tennessee at Chattanooga logo" class="partner-logo" style="height:56px;">
+      <img src="assets/images/Hut.jpg" alt="SMART Center Amritapuri" class="partner-logo" style="height:56px;">
+      <img src="assets/images/Us.png" alt="University of Tennessee at Chattanooga logo" class="partner-logo" style="height:56px;">
     </div>
   `;
 }
@@ -746,8 +746,52 @@ function initHeroWordRoller() {
   let currentWord = "PORTFOLIO";
   let isRolling = false;
   let modePaused = false;
+  let hoverPaused = false;
   let modeResumeTimer = null;
   let pendingTimers = [];
+
+  function clearHoverWave() {
+    wordEl.classList.remove("is-hovering");
+    wordEl.querySelectorAll(".roll-slot").forEach((s) => {
+      s.classList.remove("is-hovered", "is-near-1", "is-near-2");
+    });
+  }
+
+  function applyHoverWave(hoverIdx) {
+    const slots = [...wordEl.querySelectorAll(".roll-slot")];
+    if (!slots.length) return;
+    wordEl.classList.add("is-hovering");
+    slots.forEach((slot, i) => {
+      const dist = Math.abs(i - hoverIdx);
+      slot.classList.toggle("is-hovered", dist === 0);
+      slot.classList.toggle("is-near-1", dist === 1);
+      slot.classList.toggle("is-near-2", dist === 2);
+    });
+  }
+
+  if (!prefersReducedMotion) {
+    wordEl.addEventListener("pointermove", (e) => {
+      const slot = e.target.closest(".roll-slot");
+      if (!slot || !wordEl.contains(slot)) return;
+      const slots = [...wordEl.querySelectorAll(".roll-slot")];
+      const hIdx = slots.indexOf(slot);
+      if (hIdx >= 0) {
+        hoverPaused = true;
+        applyHoverWave(hIdx);
+      }
+    });
+
+    wordEl.addEventListener("pointerleave", () => {
+      hoverPaused = false;
+      clearHoverWave();
+    });
+
+    wordEl.addEventListener("click", () => {
+      idx = (idx + 1) % autoWords.length;
+      clearHoverWave();
+      rollToWord(autoWords[idx], true);
+    });
+  }
 
   function clearRollTimers() {
     pendingTimers.forEach((t) => clearTimeout(t));
@@ -847,14 +891,14 @@ function initHeroWordRoller() {
 
   // Immediate first roll so user sees the 3D cylinder effect right away
   setTimeout(() => {
-    if (!modePaused && window.scrollY < 320) {
+    if (!modePaused && !hoverPaused && window.scrollY < 320) {
       idx = 1;
       rollToWord(autoWords[idx]);
     }
   }, 950);
 
   setInterval(() => {
-    if (modePaused || window.scrollY > 360) return;
+    if (modePaused || hoverPaused || window.scrollY > 360) return;
     idx = (idx + 1) % autoWords.length;
     rollToWord(autoWords[idx]);
   }, 2700);
