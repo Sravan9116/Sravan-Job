@@ -522,7 +522,7 @@ function initExperienceHub() {
 
   function jumpToRole(targetIdx) {
     const idx = ((targetIdx % EXPERIENCE_DATA.length) + EXPERIENCE_DATA.length) % EXPERIENCE_DATA.length;
-    if (trackEl && window.innerWidth > 1020 && !prefersReducedMotion) {
+    if (trackEl && (window.innerWidth > 1020 || window.innerHeight >= 620) && !prefersReducedMotion) {
       const rect = trackEl.getBoundingClientRect();
       const trackTop = rect.top + window.scrollY;
       const maxTravel = Math.max(0, trackEl.offsetHeight - window.innerHeight);
@@ -980,12 +980,17 @@ function initScroll3D(expApi, skillsApi) {
 
     tracks.cards = scrubCards.map((el) => {
       const r = el.getBoundingClientRect();
+      const milestoneEl = el.closest(".c-milestone");
+      const isMetaSide = el.classList.contains("c-meta-side");
+      const cardSide = el.getAttribute("data-side") || milestoneEl?.getAttribute("data-side") || "";
       return {
         el,
         docTop: r.top + sy,
         height: r.height,
         tilt: parseFloat(el.getAttribute("data-tilt") || "0"),
         stagger: parseInt(el.getAttribute("data-stagger") || "0", 10),
+        side: cardSide,
+        isMetaSide,
         photoStable:
           !!el.querySelector('[data-photo-stable="true"]') ||
           el.getAttribute("data-photo-stable") === "true",
@@ -1057,7 +1062,7 @@ function initScroll3D(expApi, skillsApi) {
     const vh = window.innerHeight || 900;
     const vw = window.innerWidth || 1280;
     const isNarrow = vw <= 960;
-    const isExpPinned = vw > 1020 && !prefersReducedMotion;
+    const isExpPinned = (vw > 1020 || vh >= 620) && !prefersReducedMotion;
     const isToolkitPinned = vw > 960 && !prefersReducedMotion;
     const isMapPinned = vw > 960 && !prefersReducedMotion;
     const docH = document.documentElement.scrollHeight - vh;
@@ -1134,37 +1139,38 @@ function initScroll3D(expApi, skillsApi) {
       // 2. Work Stacked Card Deck + TRUE 3D Cylindrical Rolling Wheel & Digit Drum
       let activeWorkIdx = 0;
       let floatWorkIdx = 0;
+      const isMobileDeck = isNarrow && vh >= 620;
       tracks.work.forEach(({ el, idx, docTop, height }) => {
-        if (!isNarrow) {
-          const stickyTop = 82 + idx * 14;
+        if (!isNarrow || isMobileDeck) {
+          const stickyTop = isMobileDeck ? 74 + idx * 8 : 82 + idx * 14;
           const natTop = docTop - sy;
-          if (natTop <= stickyTop + 140) activeWorkIdx = idx;
+          if (natTop <= stickyTop + (isMobileDeck ? 110 : 140)) activeWorkIdx = idx;
 
-          const enter = smooth(clamp((natTop - stickyTop) / (vh * 0.55), 0, 1));
+          const enter = smooth(clamp((natTop - stickyTop) / (vh * 0.52), 0, 1));
           let covered = 0;
           for (let j = idx + 1; j < tracks.work.length; j++) {
             const nextNatTop = tracks.work[j].docTop - sy;
-            const nextSticky = 82 + j * 14;
-            const c = clamp((vh * 0.85 - nextNatTop) / Math.max(180, vh * 0.85 - nextSticky), 0, 1);
+            const nextSticky = isMobileDeck ? 74 + j * 8 : 82 + j * 14;
+            const c = clamp((vh * 0.86 - nextNatTop) / Math.max(160, vh * 0.86 - nextSticky), 0, 1);
             covered += c;
           }
           const depth = Math.min(covered, 3.2);
-          const sc = Math.max(0.84, 1 - depth * 0.048 - enter * 0.03);
-          const ty = -depth * 10 + enter * 18;
-          const rx = enter * 9;
-          const op = clamp(1 - Math.max(0, depth - 0.15) * 0.24 - enter * 0.25, 0.24, 1);
+          const sc = Math.max(0.84, 1 - depth * (isMobileDeck ? 0.042 : 0.048) - enter * (isMobileDeck ? 0.05 : 0.03));
+          const ty = -depth * (isMobileDeck ? 7 : 10) + enter * (isMobileDeck ? 28 : 18);
+          const rx = enter * (isMobileDeck ? 12 : 9);
+          const op = clamp(1 - Math.max(0, depth - 0.15) * 0.24 - enter * (isMobileDeck ? 0.36 : 0.25), 0.24, 1);
 
           el.style.opacity = op.toFixed(3);
-          el.style.transform = `perspective(1200px) translate3d(0, ${ty.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-        } else {
-          const { natTop, enter, exit } = scrubCurve(docTop, height, sy, vh, 0.78, 0.32, 0.14, 0.24);
-          if (natTop <= vh * 0.48) activeWorkIdx = idx;
-          const rx = enter * 10 - exit * 7;
-          const ty = enter * 26 - exit * 12;
-          const sc = 1 - enter * 0.06 - exit * 0.03;
-          const op = clamp(1 - enter * 0.78 - exit * 0.48, 0.22, 1);
-          el.style.opacity = op.toFixed(3);
           el.style.transform = `perspective(1100px) translate3d(0, ${ty.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        } else {
+          const { natTop, enter, exit } = scrubCurve(docTop, height, sy, vh, 0.82, 0.34, 0.14, 0.24);
+          if (natTop <= vh * 0.48) activeWorkIdx = idx;
+          const rx = enter * 13 - exit * 8;
+          const ty = enter * 34 - exit * 14;
+          const sc = 1 - enter * 0.08 - exit * 0.04;
+          const op = clamp(1 - enter * 0.82 - exit * 0.5, 0.2, 1);
+          el.style.opacity = op.toFixed(3);
+          el.style.transform = `perspective(1000px) translate3d(0, ${ty.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
         }
       });
 
@@ -1252,14 +1258,19 @@ function initScroll3D(expApi, skillsApi) {
       } else {
         expBranches.forEach((path) => (path.style.strokeDashoffset = "0"));
         if (expSpecsCol) {
-          [...expSpecsCol.querySelectorAll(".spec-row-card")].forEach((row) => {
-            row.style.opacity = "";
-            row.style.transform = "";
+          [...expSpecsCol.querySelectorAll(".spec-row-card")].forEach((row, i) => {
+            const r = row.getBoundingClientRect();
+            const enter = smooth(clamp((r.top - vh * 0.72) / (vh * 0.3), 0, 1));
+            const dir = i % 2 === 0 ? -1 : 1;
+            row.style.opacity = clamp(1 - enter * 0.82, 0.18, 1).toFixed(3);
+            row.style.transform = `translate3d(${(dir * enter * 38).toFixed(1)}px, ${(enter * 18).toFixed(1)}px, 0)`;
           });
         }
         if (expBrandStage) {
-          expBrandStage.style.opacity = "";
-          expBrandStage.style.transform = "";
+          const r = expBrandStage.getBoundingClientRect();
+          const enter = smooth(clamp((r.top - vh * 0.68) / (vh * 0.32), 0, 1));
+          expBrandStage.style.opacity = clamp(1 - enter * 0.82, 0.18, 1).toFixed(3);
+          expBrandStage.style.transform = `perspective(1000px) translate3d(0, ${(enter * 30).toFixed(1)}px, ${(enter * -65).toFixed(1)}px) rotateX(${(enter * 12).toFixed(2)}deg) scale(${(1 - enter * 0.11).toFixed(4)})`;
         }
       }
 
@@ -1294,17 +1305,33 @@ function initScroll3D(expApi, skillsApi) {
           skillsApi.selectByVisibleIndex(visIdx);
         }
       } else {
-        if (orbitSvg) orbitSvg.style.transform = `rotate(${(progress * 150).toFixed(1)}deg)`;
-        tracks.skills.forEach(({ el, docTop, height, idx, side }) => {
-          const phase = (idx % 4) * 0.04;
-          const { enter, exit } = scrubCurve(docTop, height, sy, vh, 0.82 - phase, 0.26, 0.1, 0.2);
-          const tx = isNarrow ? 0 : side * enter * -42;
-          const ty = enter * 20 - exit * 10;
-          const sc = 1 - enter * 0.05;
-          const op = clamp(1 - enter * 0.78 - exit * 0.48, 0.2, 1);
+        if (orbitSvg) {
+          const layout = document.getElementById("constellationLayout");
+          const lr = layout ? layout.getBoundingClientRect() : null;
+          const rot = lr ? clamp((vh - lr.top) / (vh + lr.height), 0, 1) * 240 : progress * 200;
+          orbitSvg.style.transform = `rotate(${rot.toFixed(1)}deg)`;
+        }
+        tracks.skills.forEach(({ el, idx }) => {
+          const r = el.getBoundingClientRect();
+          const enter = smooth(clamp((r.top - vh * 0.76) / (vh * 0.28), 0, 1));
+          const exit = smooth(clamp((vh * 0.08 - r.bottom) / (vh * 0.22), 0, 1));
+          const dir = idx % 2 === 0 ? -1 : 1;
+          const tx = dir * enter * 46;
+          const ty = enter * 22 - exit * 12;
+          const rz = dir * enter * 7;
+          const sc = 1 - enter * 0.16 - exit * 0.05;
+          const op = clamp(1 - enter * 0.82 - exit * 0.5, 0.18, 1);
           el.style.opacity = op.toFixed(3);
-          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
         });
+        if (skillsApi && tracks.skills.length > 0) {
+          const tkEl = document.getElementById("skills");
+          const tr = tkEl ? tkEl.getBoundingClientRect() : null;
+          if (tr && tr.top < vh * 0.5 && tr.bottom > vh * 0.25) {
+            const mp = clamp((vh * 0.5 - tr.top) / Math.max(1, tr.height * 0.85), 0, 0.999);
+            skillsApi.selectByVisibleIndex(Math.floor(mp * tracks.skills.length));
+          }
+        }
       }
 
       // 5. Highlights Dotted Map Pinned Pin-Drop Polaroid Sequence (> 960px)
@@ -1351,18 +1378,26 @@ function initScroll3D(expApi, skillsApi) {
         });
       } else {
         resetMapDecor();
-        mapPinCards.forEach((el) => {
+        mapPinCards.forEach((el, i) => {
           const r = el.getBoundingClientRect();
-          const enter = smooth(clamp((r.top - vh * 0.8) / (vh * 0.28), 0, 1));
-          const op = clamp(1 - enter * 0.8, 0.2, 1);
+          const enter = smooth(clamp((r.top - vh * 0.70) / (vh * 0.34), 0, 1));
+          const exit = smooth(clamp((vh * 0.08 - r.bottom) / (vh * 0.24), 0, 1));
+          const dir = i % 2 === 0 ? -1 : 1;
+          const tx = dir * enter * 34;
+          const ty = enter * 40 - exit * 16;
+          const tz = -enter * 90 - exit * 40;
+          const rx = enter * 14 - exit * 7;
+          const rz = dir * enter * 3.5;
+          const sc = 1 - enter * 0.14 - exit * 0.04;
+          const op = clamp(1 - enter * 0.85 - exit * 0.45, 0.15, 1);
           el.style.opacity = op.toFixed(3);
           el.style.pointerEvents = "auto";
-          el.style.transform = `translate3d(0, ${(enter * 24).toFixed(1)}px, 0) scale(${(1 - enter * 0.04).toFixed(4)})`;
+          el.style.transform = `perspective(1000px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
         });
       }
 
-      // 6. General Scrub Cards (About, Journey head, 10 Journey milestones, GitHub head, Contact CTA)
-      tracks.cards.forEach(({ el, docTop, height, tilt, stagger, photoStable }) => {
+      // 6. General Scrub Cards (About, Journey 2-way alternating arrival, GitHub head, Contact CTA)
+      tracks.cards.forEach(({ el, docTop, height, tilt, stagger, side, isMetaSide, photoStable }) => {
         const settleOffset = clamp(0.8 - stagger * 0.02, 0.62, 0.84);
         const { enter, exit } = scrubCurve(docTop, height, sy, vh, settleOffset, 0.28, 0.12, 0.22);
 
@@ -1372,6 +1407,21 @@ function initScroll3D(expApi, skillsApi) {
           const op = clamp(1 - enter * 0.78 - exit * 0.45, 0.2, 1);
           el.style.opacity = op.toFixed(3);
           el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          return;
+        }
+
+        // Alternating 2-way horizontal + 3D arrival on Journey milestones (desktop + mobile)
+        if (side === "left" || side === "right") {
+          const dir = side === "left" ? -1 : 1;
+          const tx = isMetaSide ? -dir * enter * 38 : dir * enter * (isNarrow ? 52 : 82);
+          const ry = isMetaSide ? 0 : -dir * enter * (isNarrow ? 9 : 12);
+          const rx = isMetaSide ? 0 : enter * 9 - exit * 5;
+          const ty = enter * 22 - exit * 10;
+          const tz = isMetaSide ? 0 : -enter * (isNarrow ? 65 : 90) - exit * 45;
+          const sc = 1 - enter * (isNarrow ? 0.075 : 0.045);
+          const op = clamp(1 - enter * 0.85 - exit * 0.48, 0.15, 1);
+          el.style.opacity = op.toFixed(3);
+          el.style.transform = `perspective(1200px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
           return;
         }
 
