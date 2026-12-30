@@ -1696,6 +1696,20 @@ function initContactActions() {
   }
 }
 
+function initPortraitColorToggle() {
+  const wrap = document.getElementById("portraitHoverWrap");
+  if (!wrap) return;
+  wrap.addEventListener("click", () => {
+    wrap.classList.toggle("is-color");
+  });
+  wrap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      wrap.classList.toggle("is-color");
+    }
+  });
+}
+
 /* =====================================================================
    BOOT
    ===================================================================== */
@@ -1711,6 +1725,7 @@ function initApp() {
   const skillsApi = buildSkills();
   buildJourney();
   initHeroWordRoller();
+  initPortraitColorToggle();
   initScroll3D(expApi, skillsApi);
   initNavMenu();
   initLightbox();
