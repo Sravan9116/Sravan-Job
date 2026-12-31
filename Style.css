@@ -1559,7 +1559,7 @@ main {
 
 @media (min-width: 1021px) {
     html.js-anim .exp-scroll-track {
-        min-height: 290vh;
+        min-height: 335vh;
     }
 
     html.js-anim .exp-sticky-stage {
@@ -1797,6 +1797,17 @@ main {
     box-shadow: var(--card-shadow);
 }
 
+.srh-stage-wrap {
+    padding: 10px 18px;
+}
+
+.srh-stage-logo {
+    max-height: 122px;
+    width: auto;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
 .logo-fallback-mark {
     display: inline-flex;
     align-items: center;
@@ -1927,6 +1938,10 @@ main {
         padding: 3px 8px;
     }
 
+    .srh-stage-logo {
+        max-height: 54px;
+    }
+
     .exp-brand-stage h3 {
         font-size: 1rem;
     }
@@ -1998,7 +2013,7 @@ main {
 
 @media (max-width: 1020px) and (min-height: 620px) {
     html.js-anim .exp-scroll-track {
-        min-height: 250vh;
+        min-height: 295vh;
     }
 
     html.js-anim .exp-sticky-stage {

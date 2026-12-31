@@ -43,15 +43,15 @@ const WORK_DATA = [
   },
   {
     num: "03",
-    tab: "IoT · Sensors · GPS · 2025",
-    badge: "HUT Lab Campus Build",
+    tab: "Jal Jeevan Mission · IoT · 2025",
+    badge: "SIH 2025 · PS 25085",
     img: "assets/images/Hack2-1.jpg",
-    name: "Smart Road Vehicle System",
-    meta: "IOT · TELEMETRY · GEOSPATIAL MAPPING",
+    name: "Jal Jeevan Mission (Recurverse)",
+    meta: "TEAM TH25 · IOT PIPELINE LEAK DETECTION · MAP INTEGRATION",
     description:
-      "Smart road vehicle system for pothole detection using sensors and GPS, enabling real-time reporting and road maintenance monitoring — HUT Lab campus project. (Sep 2025 – Present)",
-    ctaLabel: "View project ↗",
-    link: "https://sravan9116.github.io/Avvp-Nagercoil-Campus",
+      "AI-driven, IoT-enabled precise water leakage detection system for public pipelines (Jal Jeevan Mission, SIH 2025 Hardware Edition, Team Recurverse, PS 25085). Built the map integration software & app workflow alongside the sensor-equipped pipeline prototype.",
+    ctaLabel: "View repo ↗",
+    link: "https://github.com/Sravan9116/JAL_JEEVAN",
   },
   {
     num: "04",
@@ -95,28 +95,6 @@ const WORK_DATA = [
 
 const EXPERIENCE_DATA = [
   {
-    id: "placed",
-    tabLabel: "PLACED",
-    tabThumb: "https://www.placededu.com/placeduplogo.jpg",
-    tabThumbFallback: "assets/images/placed-logo.jpg",
-    role: "Technical Intern",
-    division: "Product & Technology Division",
-    companyLocation: "PLACED · Remote",
-    duration: "12 Sep 2026 – 12 Jan 2027",
-    platforms: "Website & Android App · Frontend, Backend & Supabase",
-    duties: [
-      "Technical Implementation — main engineering work across frontend, backend, and Supabase.",
-      "Development Support — continuous engineering support across website and Android application.",
-      "Testing & Debugging — functional verification, edge-case reproduction, and debugging.",
-      "Research & Documentation — technical research and structured system documentation.",
-    ],
-    logoType: "placed",
-    stageNum: "01 / 04 · INTERNSHIP",
-    stageTitle: "Technical Intern · Product & Tech",
-    stageSub: "Remote Technical Internship spanning Website & Android App architecture across Frontend, Backend, and Supabase.",
-    stagePills: ["Remote", "12 Sep 2026 – 12 Jan 2027", "Supabase", "Website + Android App"],
-  },
-  {
     id: "sriteva",
     tabLabel: "SRITEVA",
     tabThumb: "https://www.sriteva.com/assets/brand/logo.png",
@@ -133,11 +111,54 @@ const EXPERIENCE_DATA = [
       "Companion application demo video pending upload once provided.",
     ],
     logoType: "sriteva",
-    stageNum: "02 / 04 · LIVE COMMERCE",
+    stageNum: "01 / 05 · LIVE COMMERCE",
     stageTitle: "Full-Stack E-Commerce & App",
     stageSub: "Personally architected and published production commerce site in Guntur for Andhra sweets & homemade pickles.",
     stagePills: ["sriteva.com Live", "Filters & Cart", "Story & Craft", "App Demo Pending"],
     link: "https://sriteva.com",
+  },
+  {
+    id: "placed",
+    tabLabel: "PLACED",
+    tabThumb: "https://www.placededu.com/placeduplogo.jpg",
+    tabThumbFallback: "assets/images/placed-logo.jpg",
+    role: "Technical Intern",
+    division: "Product & Technology Division",
+    companyLocation: "PLACED · Remote",
+    duration: "12 Sep 2026 – 12 Jan 2027",
+    platforms: "Website & Android App · Frontend, Backend & Supabase",
+    duties: [
+      "Technical Implementation — main engineering work across frontend, backend, and Supabase.",
+      "Development Support — continuous engineering support across website and Android application.",
+      "Testing & Debugging — functional verification, edge-case reproduction, and debugging.",
+      "Research & Documentation — technical research and structured system documentation.",
+    ],
+    logoType: "placed",
+    stageNum: "02 / 05 · INTERNSHIP",
+    stageTitle: "Technical Intern · Product & Tech",
+    stageSub: "Remote Technical Internship spanning Website & Android App architecture across Frontend, Backend, and Supabase.",
+    stagePills: ["Remote", "12 Sep 2026 – 12 Jan 2027", "Supabase", "Website + Android App"],
+  },
+  {
+    id: "srh",
+    tabLabel: "Smart Road Healer",
+    tabThumb: "assets/images/smart-road-healer.png",
+    role: "Student Researcher & Co-Author",
+    division: "Smart Road Healer · Pothole Detection & Automated Repair",
+    companyLocation: "HuT Labs · Amrita Vishwa Vidyapeetham, Nagercoil",
+    duration: "2025 – Present",
+    platforms: "YOLOv8n · R3 Digital Assembly · Raspberry Pi & Arduino Uno",
+    duties: [
+      "Co-authored IEEE manuscript on pothole detection, dimension estimation, and camera-to-outlet handoff for automated road repair.",
+      "YOLOv8n evaluation: 100-epoch run reached 0.721 peak val mAP@0.50 (5-image set); independent 665-image rescore matched 452 / 1,163 boxes at 0.25 conf.",
+      "Derived 33 mm press and 281 mm trailing roller advances in the R3 assembly with 115200-baud Pi-to-Arduino Uno USB serial interface.",
+      "Physical depth recovery, closed-loop positioning, and bench discharge trials remain planned next steps.",
+    ],
+    logoType: "srh",
+    stageNum: "03 / 05 · HUT LABS RESEARCH",
+    stageTitle: "Smart Road Healer (HuT Labs)",
+    stageSub: "Four-wheel intelligent pothole detection, dimension estimation, and automated repair platform studied under HuT Labs, Amrita Nagercoil.",
+    stagePills: ["HuT Labs", "YOLOv8n", "IEEE Manuscript", "Pi + Arduino Uno"],
   },
   {
     id: "sih",
@@ -150,11 +171,11 @@ const EXPERIENCE_DATA = [
     platforms: "Team TH1589 (Elite Hexagon) · Team TH25 (Recurverse)",
     duties: [
       "SIH 2024 (TH1589 / SIH1589): Led Elite Hexagon shipping digital agricultural supply chain platform.",
-      "SIH 2025 (TH25 / 25085): Built map integration software & telemetry app for Recurverse IoT water-leakage vehicle.",
+      "SIH 2025 (TH25 / 25085): Built map integration software & app workflow for Recurverse — an AI-driven IoT water leakage detection system for public pipelines (Jal Jeevan Mission).",
       "Both teams earned inter-campus round selections across consecutive years.",
     ],
     logoType: "sih",
-    stageNum: "03 / 04 · NATIONAL HACKATHONS",
+    stageNum: "04 / 05 · NATIONAL HACKATHONS",
     stageTitle: "2x SIH Campus Selections",
     stageSub: "Selected across both Software (2024, Team TH1589) and Hardware/IoT Map Integration (2025, Team TH25).",
     stagePills: ["Team TH1589", "SIH1589", "Team TH25", "PS 25085"],
@@ -173,7 +194,7 @@ const EXPERIENCE_DATA = [
       "Collaborating with The University of Tennessee at Chattanooga (UTC), US on sustainable mobility technology.",
     ],
     logoType: "utc",
-    stageNum: "04 / 04 · GLOBAL RESEARCH",
+    stageNum: "05 / 05 · GLOBAL RESEARCH",
     stageTitle: "SMART Center × UTC (T28)",
     stageSub: "International research collaboration on sustainable mobility and automotive engineering.",
     stagePills: ["Team T28", "SMART Amritapuri", "UTC Chattanooga, US"],
@@ -281,7 +302,7 @@ const JOURNEY_DATA = [
     title: "SIH 2025 + HUT Lab",
     org: "Smart India Hackathon · Hardware Edition",
     badge: "Hardware Selection",
-    desc: "Engineered real-time map integration, GPS positioning, and telemetry workflows for 'Recurverse' — an AI and IoT-enabled system for pothole detection and pipeline leak monitoring.",
+    desc: "Engineered real-time map integration and app workflows for 'Recurverse' (Team TH25, PS 25085) — an AI-driven IoT water leakage detection system for public pipelines aligned with the Jal Jeevan Mission.",
     highlight: "IoT Hardware & Geospatial Mapping",
     accent: "ember",
   },
@@ -367,6 +388,13 @@ function getBrandLogoMarkup(type) {
   }
   if (type === "sriteva") {
     return `<img src="https://www.sriteva.com/assets/brand/logo.png" alt="SRITEVA official logo" class="sriteva-stage-logo" onerror="this.onerror=null;this.src='assets/images/sriteva-logo.png';">`;
+  }
+  if (type === "srh") {
+    return `
+      <div class="placed-logo-wrap srh-stage-wrap">
+        <img src="assets/images/smart-road-healer.png" alt="Smart Road Healer 3D robot model — HuT Labs" class="srh-stage-logo">
+      </div>
+    `;
   }
   if (type === "sih") {
     return `
